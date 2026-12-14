@@ -84,6 +84,15 @@ zoomOutButton?.addEventListener('click', () => changeSkyZoom(1 / 1.25));
 zoomResetButton?.addEventListener('click', () => changeSkyZoom('reset'));
 const launchBackgroundVideo = document.querySelector('.launch-video');
 launchBackgroundVideo?.play().catch(() => {});
+const creatorLoopVideo = document.querySelector('.creator-loop');
+if (creatorLoopVideo) {
+  creatorLoopVideo.controls = false;
+  creatorLoopVideo.autoplay = true;
+  creatorLoopVideo.loop = true;
+  creatorLoopVideo.muted = true;
+  creatorLoopVideo.playsInline = true;
+  creatorLoopVideo.play().catch(() => {});
+}
 
 menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
@@ -103,13 +112,6 @@ const audioLabel = document.querySelector('.audio-label');
 let musicUserDisabled = false;
 try { musicUserDisabled = localStorage.getItem('glatu-site-music') === 'false'; } catch {}
 if (audio) audio.volume = 0.48;
-document.querySelectorAll('.hero-video, .contain-video').forEach(video => {
-  video.controls = true;
-  video.autoplay = false;
-  video.loop = false;
-  video.removeAttribute('autoplay');
-  video.removeAttribute('loop');
-});
 function setMusicState(playing, blocked = false) {
   audioButton?.setAttribute('aria-pressed', String(playing));
   audioButton?.setAttribute('aria-label', playing ? 'Pausar trilha sonora' : 'Ativar trilha sonora');

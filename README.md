@@ -18,7 +18,7 @@ Os sprites do Sol e dos oito planetas em `assets/celestial/planets/images/` são
 
 ## Conteúdo e acessibilidade
 
-Os vídeos usam `object-fit: contain` para exibir o quadro completo, sem cortes. Todos têm controles de reprodução, começam pausados e não reiniciam em loop. O vídeo profissional abre a página; o vídeo criativo vem antes da grade de projetos. As sete capas aprovadas são incluídas localmente em `assets/project-covers/` para evitar dependência de links externos.
+O banner inicial do site usa a foto da Rafaela ruiva em `assets/rafaela-destaque.webp`. O vídeo de bastidores aparece antes da grade de projetos como quadro ambiente: mudo, em reprodução automática contínua, sem controles nem interação do visitante, preservando o quadro inteiro (`object-fit: contain`). As sete capas aprovadas são incluídas localmente em `assets/project-covers/` para evitar dependência de links externos.
 
 A nave espacial pode ser arrastada por mouse ou toque, ou movida pelas setas do teclado; ao segurá-la, acendem os propulsores e toca um efeito sonoro sintetizado. Ela inicia no canto superior direito com o lembrete **“ME PEGA PARA DECOLAR”** logo abaixo. Seus controles permitem silenciar o som e recuperar a posição. A interface respeita a preferência por movimento reduzido. Não há formulários de captura de dados.
 

@@ -93,15 +93,15 @@ body.site-open .galaxy-view{display:none}
 }
 
 /* Apresentação em vídeo: reprodução manual, imagem integral e texto abaixo do quadro. */
-.hero{height:auto;min-height:0;max-height:none;display:block;overflow:hidden;background:#09080d;padding-top:78px}
-.hero-image,.hero-shade{display:none!important}
-.hero-video-stage{width:100%;height:min(82svh,780px);min-height:420px;display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#17121f 0%,#09080d 70%)}
-.hero-video{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;background:#07060a}
-.hero-content{width:min(920px,88%);margin:0 auto;padding:54px 0 24px;animation:none}
+.hero{height:min(900px,100svh);min-height:710px;max-height:none;position:relative;display:flex;align-items:center;overflow:hidden;background:#09080d;padding-top:0}
+
+
+
+.hero-content{width:min(720px,70vw);margin-left:12.4%;padding-top:60px;animation:rise .9s .1s both}
 .hero-content .eyebrow{margin-bottom:15px}
 .hero h1{max-width:880px}
 .hero-sub{max-width:620px}
-.hero-caption{position:static;z-index:auto;display:flex;gap:20px;justify-content:space-between;margin:16px auto 0;padding:0 6vw 24px;color:#b6afc0;font-size:8px}
+
 .hero-scroll{display:none}
 .creator-film{display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:40px;padding-top:18px;margin-bottom:58px}
 .creator-heading p:last-child{max-width:360px;font-size:12px;line-height:1.85;color:var(--muted)}
@@ -129,13 +129,13 @@ html{overflow-x:clip}
  .spaceship-drag{width:clamp(200px,30vw,320px)}
 }
 @media(max-width:620px){
- .hero{padding-top:64px}
- .hero-video-stage{height:min(82svh,760px);min-height:380px}
- .hero-content{width:calc(100% - 40px);padding:36px 0 16px}
+ .hero{min-height:720px;height:94svh;max-height:900px;align-items:flex-end}
+
+ .hero-content{width:auto;margin:0 24px 106px;padding:0}
  .hero-content .eyebrow{font-size:8px}
  .hero h1{font-size:clamp(37px,9.2vw,52px)}
  .hero-sub{font-size:12px}
- .hero-caption{margin-top:12px;padding:0 20px 19px;font-size:6px;letter-spacing:.12em}
+
  .creator-film{padding-top:10px;margin-bottom:48px}
  .creator-heading p:last-child{font-size:11px}
  .creator-frame .contain-video{height:min(118vw,490px)}
