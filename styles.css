@@ -146,3 +146,42 @@ html{overflow-x:clip}
  .spaceship-drag{width:min(62vw,230px)}
  .spaceship-hint{min-height:29px;padding:5px 9px;font-size:9px;letter-spacing:.1em}
 }
+
+/* Galáxia imersiva: nebulosas cromáticas, brilho estelar, figuras mitológicas, água e satélites orbitais. */
+.galaxy-nebula{position:absolute;inset:-10%;z-index:0;pointer-events:none;overflow:hidden;opacity:.82;mix-blend-mode:screen;background:radial-gradient(ellipse at 12% 46%,rgba(74,52,173,.38),transparent 35%),radial-gradient(ellipse at 86% 24%,rgba(117,39,149,.28),transparent 38%),radial-gradient(ellipse at 66% 83%,rgba(27,91,181,.22),transparent 36%)}
+.galaxy-nebula::before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 34% 48%,rgba(124,97,217,.30),transparent 23%),radial-gradient(ellipse at 52% 46%,rgba(157,70,190,.23),transparent 17%),radial-gradient(ellipse at 72% 60%,rgba(43,91,174,.22),transparent 28%),radial-gradient(ellipse at 19% 70%,rgba(110,66,173,.2),transparent 25%);filter:blur(35px);animation:nebula-drift 34s ease-in-out infinite alternate}
+.galaxy-nebula::after{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 18%,#fff 75%,transparent),radial-gradient(1.4px 1.4px at 73% 27%,#fff 75%,transparent),radial-gradient(1px 1px at 36% 68%,#e0d3ff 75%,transparent),radial-gradient(1.3px 1.3px at 86% 79%,#d7eaff 75%,transparent),radial-gradient(1px 1px at 55% 12%,#fff 75%,transparent);background-size:380px 310px;opacity:.6}
+#star-glow-layer,#constellation-art-layer,#satellite-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#star-glow-layer{z-index:2;mix-blend-mode:screen}
+#constellation-art-layer{z-index:2;mix-blend-mode:screen}
+.water-reflection{position:absolute;z-index:2;left:0;right:0;top:53%;height:47%;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,31,.78),rgba(4,8,28,.9) 38%,rgba(4,8,24,.96));box-shadow:0 -7px 28px rgba(142,155,255,.08)}
+.water-reflection::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(141,161,240,.055) 8px,transparent 10px 21px);opacity:.5;mix-blend-mode:screen;transform:translateY(var(--water-drift,0px));animation:water-shimmer 8s ease-in-out infinite alternate}
+#water-reflection-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.58;mix-blend-mode:screen}
+.water-horizon{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(161,180,255,.58) 15%,rgba(221,210,255,.72) 50%,rgba(130,158,244,.5) 82%,transparent);box-shadow:0 0 18px rgba(150,167,255,.35),0 4px 22px rgba(139,157,255,.16)}
+#satellite-layer{z-index:4}
+#satellite-readout{color:#8bdfff;font-size:7px;letter-spacing:.09em;text-shadow:0 0 12px rgba(94,211,255,.55)}
+.sky-readout #satellite-readout[data-state="loading"]{color:#c2b4da}
+.sky-readout #satellite-readout[data-state="error"]{color:#cdbfd9}
+@keyframes nebula-drift{from{transform:translate3d(-1.2%,-.6%,0) scale(1)}to{transform:translate3d(1.2%,.9%,0) scale(1.06)}}
+@keyframes water-shimmer{from{transform:translateY(-3px);opacity:.25}to{transform:translateY(4px);opacity:.62}}
+@media(max-width:900px){.galaxy-nebula{opacity:.75}.water-reflection{top:54%;height:46%}.sky-readout{gap:3px}#satellite-readout{font-size:6px}}
+@media(max-width:620px){.galaxy-nebula::before{filter:blur(24px)}.water-reflection{top:53%;height:47%}.water-reflection::after{opacity:.4}#satellite-readout{font-size:5px;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){.galaxy-nebula::before,.water-reflection::after{animation:none!important}}
+
+/* Intro em vídeo com a coleção completa de arte celeste, em camada leve e adaptável. */
+.launch-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;pointer-events:none;background:#040308}
+.launch-video-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,1,6,.24),rgba(2,1,6,.42) 25%,rgba(2,1,6,.69) 54%,rgba(2,1,6,.45) 82%,rgba(2,1,6,.78)),radial-gradient(ellipse at center,rgba(4,3,10,.08),rgba(4,3,10,.5) 76%)}
+.launch-stars{z-index:2}.launch-orbit{z-index:2}.constellation-mosaic{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));align-items:center;justify-items:center;overflow:hidden;pointer-events:none;opacity:.23;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.22) 12%,#000 76%)}
+.constellation-mosaic img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:saturate(.9) drop-shadow(0 0 8px rgba(157,129,255,.22));user-select:none;-webkit-user-drag:none}
+.launch-copy{position:relative;z-index:4;text-shadow:0 2px 24px rgba(0,0,0,.46)}.launch-coordinate{z-index:4}
+.launch-art-credit{margin:12px auto 0;max-width:440px;color:rgba(231,222,244,.72);font-size:8px;line-height:1.6;letter-spacing:.02em;text-shadow:0 1px 8px #000}.launch-art-credit a{color:#e0ccff;text-decoration:underline;text-underline-offset:2px}
+.zoom-controls{position:fixed;z-index:33;top:calc(150px + env(safe-area-inset-top));left:clamp(14px,3.5vw,48px);display:flex;align-items:center;gap:5px;padding:5px;border:1px solid rgba(210,188,250,.24);border-radius:999px;background:rgba(12,9,20,.74);box-shadow:0 8px 28px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
+.zoom-controls button{display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid rgba(217,201,243,.16);border-radius:50%;background:rgba(255,255,255,.045);color:#f4ebff;font:500 19px/1 var(--font);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.zoom-controls button:hover{transform:scale(1.06);border-color:rgba(217,188,255,.6);background:rgba(164,125,224,.22)}
+.zoom-controls button:focus-visible{outline:2px solid #e3caff;outline-offset:2px}.zoom-controls output{min-width:42px;color:#d3c3e8;font:600 8px var(--font);text-align:center;font-variant-numeric:tabular-nums}
+.sky-art-credit{position:fixed;right:18px;bottom:calc(13px + env(safe-area-inset-bottom));z-index:34;max-width:38vw;color:rgba(234,223,249,.68);font:7px/1.4 var(--font);letter-spacing:.015em;text-align:right;text-shadow:0 1px 6px #000}.sky-art-credit:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+#planet-sprite-layer{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+@media(max-width:900px){.constellation-mosaic{opacity:.19}.sky-art-credit{max-width:46vw}}
+@media(max-width:620px){.constellation-mosaic{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));opacity:.2}.launch-video{object-position:center center}.launch-art-credit{max-width:300px;font-size:7px}.zoom-controls{top:calc(142px + env(safe-area-inset-top));left:9px;flex-direction:column;gap:3px;padding:4px}.zoom-controls button{width:27px;height:27px;font-size:18px}.zoom-controls output{min-width:29px;font-size:7px}.sky-art-credit{right:9px;bottom:calc(7px + env(safe-area-inset-bottom));max-width:45vw;font-size:6px}}
+@media(max-height:640px) and (orientation:landscape){.zoom-controls{top:calc(94px + env(safe-area-inset-top))}.launch-art-credit{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.launch-video{animation:none}}

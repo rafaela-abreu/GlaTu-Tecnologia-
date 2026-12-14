@@ -1,0 +1,246 @@
+{
+  "id": "original-planets-sun",
+  "title": {
+    "fr": "Les huit planètes et le Soleil",
+    "en": "The eight planets and the Sun",
+    "de": "Die acht Planeten und die Sonne"
+  },
+  "description": {
+    "fr": "Neuf illustrations IA déjà présentes dans Universum, sur fond transparent. Originaux PNG 1 254 × 1 254 px ; aperçus WebP 1 000 × 1 000 px. Interprétations artistiques, pas des photographies ni des surfaces scientifiquement étalonnées. Date exacte de génération non documentée ; fichiers présents dans le projet depuis le 22 octobre 2026. Téléchargements individuels et ZIP : WebP optimisé 1 254 × 1 254 px, sans masters PNG.",
+    "en": "Nine existing Universum AI illustrations with transparent backgrounds. PNG originals: 1,254 × 1,254 px; WebP previews: 1,000 × 1,000 px. Artistic interpretations, not photographs or scientifically calibrated surfaces. Exact generation date undocumented; files present in the project since 22 October 2026. Individual and ZIP downloads: optimized 1,254 × 1,254 px WebP, without PNG masters.",
+    "de": "Neun vorhandene Universum-KI-Illustrationen mit transparentem Hintergrund. PNG-Originale: 1.254 × 1.254 Pixel; WebP-Vorschauen: 1.000 × 1.000 Pixel. Künstlerische Interpretationen, keine Fotografien oder wissenschaftlich kalibrierten Oberflächen. Genaues Erstellungsdatum nicht dokumentiert; Dateien seit dem 22. Oktober 2026 im Projekt. Einzel- und ZIP-Downloads: optimiertes WebP mit 1.254 × 1.254 Pixeln, ohne PNG-Master."
+  },
+  "createdAt": "2026-10-22",
+  "dateMeaning": "Earliest repository record, not generation date",
+  "provenance": "Existing original AI illustrations confirmed by Steve Cimolino; repository first record on 2026-10-22. Exact generation date not documented. Only assets/systeme-solaire/realistes PNG originals; no NASA textures or third-party planetary surface maps.",
+  "license": "CC BY-NC 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "attribution": "Universum · Steve Cimolino",
+  "images": [
+    {
+      "id": "soleil",
+      "title": {
+        "fr": "Soleil",
+        "en": "Sun",
+        "de": "Sonne"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/soleil.webp",
+      "preview": "/parcours-solaire/assets/planet-images/soleil.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/soleil.webp",
+      "sha256": "9cb0e5e083641086d448514b554f27e15ea56be155fc2ea91aaa7347a2de3034",
+      "bytes": 488324,
+      "sourceMasterSha256": "2f6ed70053a2e428187aa783ad318684b3907d255cbe3768fcf00d6890090fb5",
+      "downloadSha256": "9cb0e5e083641086d448514b554f27e15ea56be155fc2ea91aaa7347a2de3034",
+      "downloadBytes": 488324
+    },
+    {
+      "id": "mercure",
+      "title": {
+        "fr": "Mercure",
+        "en": "Mercury",
+        "de": "Merkur"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/mercure.webp",
+      "preview": "/parcours-solaire/assets/planet-images/mercure.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/mercure.webp",
+      "sha256": "ac2ef8f235d2419b21804551cdd1f389f6d0a217ee2c2fd4b4397d5c299c97ce",
+      "bytes": 406136,
+      "sourceMasterSha256": "d7b6eaa0d14a7675c74342412a9d27173d4e3634025a73191b712caab65e28fa",
+      "downloadSha256": "ac2ef8f235d2419b21804551cdd1f389f6d0a217ee2c2fd4b4397d5c299c97ce",
+      "downloadBytes": 406136
+    },
+    {
+      "id": "venus",
+      "title": {
+        "fr": "Vénus",
+        "en": "Venus",
+        "de": "Venus"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/venus.webp",
+      "preview": "/parcours-solaire/assets/planet-images/venus.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/venus.webp",
+      "sha256": "059819b7065064219b8d2dd19e53a315482fc2d10ff99303192aec2fba710b13",
+      "bytes": 167876,
+      "sourceMasterSha256": "8352d7f7d6314859d3fd2bfa04ac1cff0faa57daad8f5bf3e8b4f50fb4988983",
+      "downloadSha256": "059819b7065064219b8d2dd19e53a315482fc2d10ff99303192aec2fba710b13",
+      "downloadBytes": 167876
+    },
+    {
+      "id": "terre",
+      "title": {
+        "fr": "Terre",
+        "en": "Earth",
+        "de": "Erde"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/terre.webp",
+      "preview": "/parcours-solaire/assets/planet-images/terre.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/terre.webp",
+      "sha256": "a4745cad37c5723245436a98628bfabf1c3e37c3af2c7c1032200b0439814fd6",
+      "bytes": 404530,
+      "sourceMasterSha256": "edab113df5bb39c18858eadc61bc9764636c866580eea2ea0041ae56d26283bb",
+      "downloadSha256": "a4745cad37c5723245436a98628bfabf1c3e37c3af2c7c1032200b0439814fd6",
+      "downloadBytes": 404530
+    },
+    {
+      "id": "mars",
+      "title": {
+        "fr": "Mars",
+        "en": "Mars",
+        "de": "Mars"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/mars.webp",
+      "preview": "/parcours-solaire/assets/planet-images/mars.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/mars.webp",
+      "sha256": "910a20dc80a6d21e5eea1e342586487bc77e86e85610fd611aba9a59dfd0d4a5",
+      "bytes": 326506,
+      "sourceMasterSha256": "3aee943690f72b9545076b041fcbe4f11ab8e656b8fc478ff3713e91313243bc",
+      "downloadSha256": "910a20dc80a6d21e5eea1e342586487bc77e86e85610fd611aba9a59dfd0d4a5",
+      "downloadBytes": 326506
+    },
+    {
+      "id": "jupiter",
+      "title": {
+        "fr": "Jupiter",
+        "en": "Jupiter",
+        "de": "Jupiter"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/jupiter.webp",
+      "preview": "/parcours-solaire/assets/planet-images/jupiter.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/jupiter.webp",
+      "sha256": "0eef73d7d784afbdde90b1870af4ac27a7b9c45fbaabe65a057f2338aca36a39",
+      "bytes": 318504,
+      "sourceMasterSha256": "368a75bfedb1094a2f83d7aa7365ce2ed8fd6d03d66bb17d38f77a6f6447a561",
+      "downloadSha256": "0eef73d7d784afbdde90b1870af4ac27a7b9c45fbaabe65a057f2338aca36a39",
+      "downloadBytes": 318504
+    },
+    {
+      "id": "saturne",
+      "title": {
+        "fr": "Saturne",
+        "en": "Saturn",
+        "de": "Saturn"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/saturne.webp",
+      "preview": "/parcours-solaire/assets/planet-images/saturne.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/saturne.webp",
+      "sha256": "8d6b1b30a4abbed65ac6f969f22e3b7e6eec7643f3c3a590ad349b95171f0fa6",
+      "bytes": 111046,
+      "sourceMasterSha256": "1207c40a8e04efeff54772c6c25d7b2900df4bc4e0bee61e6080857562415d80",
+      "downloadSha256": "8d6b1b30a4abbed65ac6f969f22e3b7e6eec7643f3c3a590ad349b95171f0fa6",
+      "downloadBytes": 111046
+    },
+    {
+      "id": "uranus",
+      "title": {
+        "fr": "Uranus",
+        "en": "Uranus",
+        "de": "Uranus"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/uranus.webp",
+      "preview": "/parcours-solaire/assets/planet-images/uranus.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/uranus.webp",
+      "sha256": "ce62c5c68e9f25d0f9a12f99e5c6b9c5e9e8704110cd7246de0528e4ace7e24d",
+      "bytes": 134322,
+      "sourceMasterSha256": "9db05777ff686de63c22f7e0e7f2109a26ed3048ea67ee703afcbfbc33bd090e",
+      "downloadSha256": "ce62c5c68e9f25d0f9a12f99e5c6b9c5e9e8704110cd7246de0528e4ace7e24d",
+      "downloadBytes": 134322
+    },
+    {
+      "id": "neptune",
+      "title": {
+        "fr": "Neptune",
+        "en": "Neptune",
+        "de": "Neptun"
+      },
+      "file": "/assets/image-libraries/original-planets-sun/web/neptune.webp",
+      "preview": "/parcours-solaire/assets/planet-images/neptune.webp",
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Existing AI-generated project illustration, origin confirmed by Steve Cimolino. Earliest repository record 2026-10-22; exact generation date not established.",
+      "archiveFormat": "WebP",
+      "downloadFormat": "WebP",
+      "archiveFile": "images/neptune.webp",
+      "sha256": "fa39dc94d8262b9dcf8cce392b39733a0a4afd5cfaec9347907b6a47fd9f2e6c",
+      "bytes": 154866,
+      "sourceMasterSha256": "4c5173ff162e4714cfcff5a8d473c829201bbbf0a6dc114911080978f54f768e",
+      "downloadSha256": "fa39dc94d8262b9dcf8cce392b39733a0a4afd5cfaec9347907b6a47fd9f2e6c",
+      "downloadBytes": 154866
+    }
+  ]
+}

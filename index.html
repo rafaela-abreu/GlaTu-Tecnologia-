@@ -19,7 +19,10 @@
 <body>
   <section class="launch-screen" id="launch-screen" aria-labelledby="launch-title">
     <div class="launch-stars" aria-hidden="true"></div>
+    <video class="launch-video" autoplay muted loop playsinline preload="metadata" poster="assets/celestial/intro-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/celestial/intro-background.mp4" type="video/mp4"></video>
+    <div class="launch-video-shade" aria-hidden="true"></div>
     <div class="launch-orbit launch-orbit-one" aria-hidden="true"></div><div class="launch-orbit launch-orbit-two" aria-hidden="true"></div>
+    <div class="constellation-mosaic" id="constellation-mosaic" aria-hidden="true"></div>
     <div class="launch-copy">
       <a class="launch-brand" href="#" aria-label="GlaTu Tecnologia"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>TECNOLOGIA</small></span></a>
       <p class="eyebrow">UMA EXPERIÊNCIA GlaTu</p>
@@ -27,17 +30,30 @@
       <p class="launch-description">Olhe para o céu. Encontre o seu lugar entre as estrelas.</p>
       <button class="launch-button" id="galaxy-enter" type="button"><span>Entrar na Galáxia</span><b aria-hidden="true">↗</b></button>
       <p class="launch-note">UM MAPA CELESTE INTERATIVO, EM TEMPO REAL</p>
+      <p class="launch-art-credit">88 ilustrações artísticas · <a href="https://universum.lu/en/a-propos/bibliotheques-images/" target="_blank" rel="noopener noreferrer">Universum · Steve Cimolino</a> · autorização comercial confirmada</p>
     </div>
     <span class="launch-coordinate" aria-hidden="true">15°47′ S &nbsp; 47°52′ W</span>
   </section>
 
   <section class="galaxy-view" id="galaxy-view" aria-label="Exploração do céu em tempo real" hidden>
     <div class="galaxy-backdrop" aria-hidden="true"></div>
+    <div class="galaxy-nebula" aria-hidden="true"></div>
     <div id="celestial-map" role="img" aria-label="Mapa celeste interativo com estrelas, constelações e planetas"></div>
+    <canvas id="star-glow-layer" aria-hidden="true"></canvas>
+    <canvas id="constellation-art-layer" aria-hidden="true"></canvas>
+    <canvas id="planet-sprite-layer" aria-hidden="true"></canvas>
+    <div class="water-reflection" aria-hidden="true"><canvas id="water-reflection-canvas"></canvas><span class="water-horizon"></span></div>
+    <canvas id="satellite-layer" aria-hidden="true"></canvas>
     <div class="galaxy-vignette" aria-hidden="true"></div>
+    <div class="zoom-controls" role="group" aria-label="Controles de zoom do mapa celeste">
+      <button id="sky-zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+      <output id="sky-zoom-level" aria-live="polite">1,0×</output>
+      <button id="sky-zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+      <button id="sky-zoom-reset" type="button" aria-label="Restaurar o zoom padrão">↺</button>
+    </div>
     <header class="galaxy-header">
       <a class="galaxy-brand" href="#" aria-label="GlaTu Tecnologia"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>EXPLORAÇÃO CELESTE</small></span></a>
-      <div class="sky-readout" aria-live="polite"><span class="sky-live"><i></i> CÉU EM TEMPO REAL</span><span id="sky-location">BRASÍLIA · LOCALIZAÇÃO APROXIMADA</span><span id="sky-time"></span></div>
+      <div class="sky-readout" aria-live="polite"><span class="sky-live"><i></i> CÉU EM TEMPO REAL</span><span id="sky-location">BRASÍLIA · LOCALIZAÇÃO APROXIMADA</span><span id="sky-time"></span><span id="satellite-readout">AGUARDANDO DADOS ORBITAIS…</span></div>
       <button class="sensor-button" id="sensor-toggle" type="button" aria-pressed="false"><span class="sensor-icon" aria-hidden="true">◎</span><span id="sensor-label">Ativar sensor 360°</span></button>
     </header>
     <div class="sky-status" id="sky-status" role="status" aria-live="polite">Arraste o mapa para explorar o céu.</div>
@@ -45,6 +61,7 @@
     <footer class="galaxy-footer">
       <div class="sky-direction" id="sky-direction">MAPA CELESTE &nbsp;·&nbsp; 360°</div>
       <button class="location-button" id="location-toggle" type="button"><span aria-hidden="true">⌖</span> Usar minha localização</button>
+      <a class="sky-art-credit" href="https://universum.lu/en/a-propos/bibliotheques-images/" target="_blank" rel="noopener noreferrer">Ilustrações planetárias: Universum · Steve Cimolino — arte interpretativa</a>
       <button class="glass-site-button" id="galaxy-open-site" type="button"><span>Abrir site</span><b aria-hidden="true">↗</b></button>
     </footer>
   </section>
@@ -168,5 +185,6 @@
   <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">TOQUE PARA OUVIR</span></button>
   <audio id="site-music" src="assets/architect-of-logic.mp3" loop preload="none"></audio>
   <script src="script.js" defer></script>
+  <script src="assets/celestial/sky-enhancements.js" defer></script>
 </body>
 </html>

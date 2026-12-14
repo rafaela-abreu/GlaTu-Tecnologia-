@@ -15,6 +15,75 @@ const skyTime = document.querySelector('#sky-time');
 const skyDirection = document.querySelector('#sky-direction');
 const skyLoader = document.querySelector('#sky-loader');
 const skyMapElement = document.querySelector('#celestial-map');
+const constellationMosaic = document.querySelector('#constellation-mosaic');
+const zoomInButton = document.querySelector('#sky-zoom-in');
+const zoomOutButton = document.querySelector('#sky-zoom-out');
+const zoomResetButton = document.querySelector('#sky-zoom-reset');
+const zoomLevelReadout = document.querySelector('#sky-zoom-level');
+let skyZoomBaseline = null;
+let skyZoomCurrent = 1;
+
+async function loadConstellationMosaic() {
+  if (!constellationMosaic) return;
+  try {
+    const response = await fetch(new URL('assets/celestial/constellations/MANIFEST.json', document.baseURI), { cache: 'force-cache' });
+    if (!response.ok) throw new Error(`Manifesto das constelações: HTTP ${response.status}`);
+    const manifest = await response.json();
+    const fragment = document.createDocumentFragment();
+    (manifest.images || []).forEach(item => {
+      const code = String(item.id || '').toLowerCase();
+      if (!/^[a-z]{3}$/.test(code)) return;
+      const image = document.createElement('img');
+      image.src = `assets/celestial/constellations/thumbs/${code}.webp`;
+      image.alt = '';
+      image.decoding = 'async';
+      image.loading = 'eager';
+      image.title = item.title?.en || code.toUpperCase();
+      image.draggable = false;
+      fragment.append(image);
+    });
+    constellationMosaic.replaceChildren(fragment);
+    constellationMosaic.dataset.count = String(constellationMosaic.childElementCount);
+  } catch (error) {
+    console.warn('A arte das constelações não pôde ser carregada; o vídeo de abertura continua disponível.', error);
+  }
+}
+loadConstellationMosaic();
+
+function updateSkyZoomReadout() {
+  if (!window.Celestial?.zoomBy || !zoomLevelReadout) return;
+  const current = window.Celestial.zoomBy();
+  if (Number.isFinite(current) && current > 0) {
+    if (skyZoomBaseline === null) skyZoomBaseline = current;
+    skyZoomCurrent = current;
+  }
+  const ratio = skyZoomBaseline ? skyZoomCurrent / skyZoomBaseline : 1;
+  zoomLevelReadout.value = `${ratio.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×`;
+  zoomLevelReadout.textContent = zoomLevelReadout.value;
+}
+function changeSkyZoom(direction) {
+  if (!celestialReady || !window.Celestial?.zoomBy) {
+    setSkyStatus('O zoom ficará disponível assim que o mapa celeste terminar de carregar.');
+    return;
+  }
+  const current = window.Celestial.zoomBy();
+  if (!Number.isFinite(current) || current <= 0) return;
+  if (skyZoomBaseline === null) skyZoomBaseline = current;
+  const minimum = skyZoomBaseline;
+  const maximum = skyZoomBaseline * 8;
+  const target = direction === 'reset'
+    ? minimum
+    : Math.max(minimum, Math.min(maximum, current * direction));
+  if (Math.abs(target - current) > 1e-6) window.Celestial.zoomBy(target / current);
+  skyZoomCurrent = target;
+  updateSkyZoomReadout();
+  setSkyStatus(direction === 'reset' ? 'Zoom restaurado. Arraste ou use o gesto de pinça para explorar.' : `Zoom ${ (target / minimum).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }×. Arraste ou use a pinça para explorar.`);
+}
+zoomInButton?.addEventListener('click', () => changeSkyZoom(1.25));
+zoomOutButton?.addEventListener('click', () => changeSkyZoom(1 / 1.25));
+zoomResetButton?.addEventListener('click', () => changeSkyZoom('reset'));
+const launchBackgroundVideo = document.querySelector('.launch-video');
+launchBackgroundVideo?.play().catch(() => {});
 
 menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
@@ -34,7 +103,7 @@ const audioLabel = document.querySelector('.audio-label');
 let musicUserDisabled = false;
 try { musicUserDisabled = localStorage.getItem('glatu-site-music') === 'false'; } catch {}
 if (audio) audio.volume = 0.48;
-document.querySelectorAll('video').forEach(video => {
+document.querySelectorAll('.hero-video, .contain-video').forEach(video => {
   video.controls = true;
   video.autoplay = false;
   video.loop = false;
@@ -269,6 +338,7 @@ sensorButton?.addEventListener('click', toggleSensor);
 function updateCoordinates(latitude, longitude, label) {
   skyCoordinates = { lat: latitude, lon: longitude, label };
   if (skyLocation) skyLocation.textContent = label;
+  window.dispatchEvent(new CustomEvent('glatu:location-update', { detail: skyCoordinates }));
   if (celestialStarted && window.Celestial) {
     try {
       window.Celestial.skyview({
@@ -354,34 +424,34 @@ function initializeCelestialMap() {
     location: true,
     settimezone: false,
     controls: false,
-    lang: 'es',
+    lang: 'en',
     container: 'celestial-map',
     datapath: new URL(celestialRoot + 'data/', document.baseURI).href,
     stars: {
-      show: true, limit: 6, colors: true,
+      show: true, limit: 5.2, colors: true,
       style: { fill: '#ffffff', opacity: .98 },
-      designation: true, designationType: 'desig', designationLimit: 2.0,
+      designation: true, designationType: 'desig', designationLimit: 1.7,
       designationStyle: { fill: '#e2d3ff', font: "10px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' },
-      propername: true, propernameType: 'name', propernameLimit: 1.8,
+      propername: true, propernameType: 'name', propernameLimit: 1.4,
       propernameStyle: { fill: '#ffffff', font: "11px 'DM Sans', Arial, sans-serif", align: 'right', baseline: 'bottom' },
       size: 5, exponent: -.28, data: 'stars.6.json'
     },
     dsos: {
-      show: true, limit: 6, colors: true, names: true, namesType: 'es', nameLimit: 4.5,
+      show: false, limit: 6, colors: true, names: false, namesType: 'en', nameLimit: 4.5,
       nameStyle: { fill: '#c3a6f4', font: "9px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' },
       size: 4, exponent: 1.2, data: 'dsos.6.json'
     },
     planets: {
       show: true,
-      which: ['sol', 'mer', 'ven', 'lun', 'mar', 'jup', 'sat'],
+      which: ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep'],
       symbolType: 'symbol', names: true, namesType: 'es',
       symbolStyle: { fill: '#d7b8ff', font: "bold 16px 'DM Sans', Arial, sans-serif", align: 'center', baseline: 'middle' },
       nameStyle: { fill: '#e6d8fb', font: "10px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' }
     },
     constellations: {
-      names: true, namesType: 'iau',
+      names: false, namesType: 'en',
       nameStyle: { fill: '#cfb9ed', align: 'center', baseline: 'middle', font: ["12px 'DM Sans', Arial, sans-serif", "10px 'DM Sans', Arial, sans-serif", "9px 'DM Sans', Arial, sans-serif"] },
-      lines: true, lineStyle: { stroke: '#b9a4d9', width: .9, opacity: .57 },
+      lines: false, lineStyle: { stroke: '#b9a4d9', width: .9, opacity: .57 },
       bounds: false, boundStyle: { stroke: '#a27bcc', width: .5, opacity: .45, dash: [2, 4] }
     },
     mw: { show: true, style: { fill: '#6b4b91', opacity: .22 } },
@@ -401,6 +471,10 @@ function initializeCelestialMap() {
     window.Celestial.addCallback(() => {
       if (celestialReady) return;
       celestialReady = true;
+      skyZoomBaseline = window.Celestial.zoomBy?.() || 1;
+      skyZoomCurrent = skyZoomBaseline;
+      updateSkyZoomReadout();
+      window.dispatchEvent(new CustomEvent('glatu:celestial-ready', { detail: skyCoordinates }));
       skyLoader.hidden = true;
       window.Celestial.apply({ follow: 'center' });
       if (sensorActive && latestOrientation) {
@@ -426,6 +500,7 @@ function initializeCelestialMap() {
 }
 function showGalaxy() {
   galaxyActive = true;
+  window.dispatchEvent(new Event('glatu:galaxy-enter'));
   launchScreen.hidden = true;
   siteShell.hidden = true;
   galaxyView.hidden = false;
@@ -455,6 +530,7 @@ function showGalaxy() {
 }
 function openSite() {
   galaxyActive = false;
+  window.dispatchEvent(new Event('glatu:galaxy-exit'));
   stopSensorListeners();
   galaxyView.hidden = true;
   launchScreen.hidden = true;
@@ -483,6 +559,8 @@ function beginManualSkyControl() {
 skyMapElement?.addEventListener('pointerdown', beginManualSkyControl, { passive: true });
 skyMapElement?.addEventListener('mousedown', beginManualSkyControl, { passive: true });
 skyMapElement?.addEventListener('touchstart', beginManualSkyControl, { passive: true });
+skyMapElement?.addEventListener('pointerup', () => window.setTimeout(updateSkyZoomReadout, 90), { passive: true });
+skyMapElement?.addEventListener('touchend', () => window.setTimeout(updateSkyZoomReadout, 90), { passive: true });
 
 window.setInterval(() => {
   updateSkyClock();
