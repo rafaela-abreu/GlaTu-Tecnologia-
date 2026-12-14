@@ -8,3 +8,86 @@
 @media(max-width:900px){.spaceship-drag{width:clamp(250px,58vw,480px);left:75vw;top:32vh}.spaceship-hint{left:75vw;top:32vh;transform:translateY(clamp(98px,34vw,190px))}.brand{font-size:20px}.brand img{width:40px;height:40px}}
 @media(max-width:620px){.brand{font-size:19px;gap:9px}.brand img{width:38px;height:38px}.brand small{font-size:8px;letter-spacing:.27em}.brand-signature img{width:min(430px,84vw);max-height:145px}.spaceship-drag{width:min(80vw,390px);left:76vw;top:31vh}.spaceship-hint{left:76vw;top:31vh;transform:translateY(min(42vw,160px));font-size:7px}.spaceship-tools{right:10px;bottom:10px;gap:5px}.spaceship-tools button{padding:8px 9px;font-size:7px}.spaceship-flame{filter:blur(8px)}.spaceship-drag.is-grabbed .spaceship-flame{filter:blur(5px)}}
 @media(prefers-reduced-motion:reduce){.spaceship-hint i,.spaceship-drag.is-grabbed .spaceship-flame,.spaceship-drag.is-grabbed .spaceship-flame-three{animation:none}}
+
+
+/* Abertura imersiva e mapa celeste GlaTu */
+[hidden]{display:none!important}
+body.is-locked{overflow:hidden}
+.launch-screen{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;background:#040308;color:#f8f5fd;isolation:isolate;min-height:100svh}
+.launch-screen::before{content:"";position:absolute;inset:-15%;z-index:-2;background:radial-gradient(ellipse at 50% 52%,rgba(65,42,99,.17),transparent 54%),radial-gradient(ellipse at 51% 110%,rgba(67,34,112,.2),transparent 39%)}
+.launch-stars{position:absolute;inset:0;z-index:-1;opacity:.72;background-image:radial-gradient(1px 1px at 9% 21%,#fff 70%,transparent),radial-gradient(1px 1px at 76% 19%,#d9caff 70%,transparent),radial-gradient(1.5px 1.5px at 87% 66%,#fff 70%,transparent),radial-gradient(1px 1px at 18% 76%,#c8b6ff 70%,transparent),radial-gradient(1px 1px at 36% 12%,#fff 70%,transparent),radial-gradient(1.5px 1.5px at 62% 83%,#fff 70%,transparent),radial-gradient(1px 1px at 94% 35%,#c4afff 70%,transparent),radial-gradient(1px 1px at 23% 48%,#fff 70%,transparent);background-size:370px 320px;animation:star-drift 42s linear infinite}
+.launch-orbit{position:absolute;left:50%;top:50%;width:min(78vw,720px);aspect-ratio:1;border:1px solid rgba(184,143,255,.08);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);pointer-events:none}
+.launch-orbit::before,.launch-orbit::after{content:"";position:absolute;border:1px solid rgba(172,136,245,.055);border-radius:50%;inset:10% -10%;transform:rotate(36deg)}
+.launch-orbit-two{width:min(105vw,970px);transform:translate(-50%,-50%) rotate(31deg);border-color:rgba(176,142,234,.045)}
+.launch-orbit-two::before{inset:18% -5%;transform:rotate(-55deg)}
+.launch-copy{width:min(540px,calc(100% - 40px));padding:30px 24px;text-align:center;animation:launch-arrive 1.1s cubic-bezier(.2,.7,.2,1) both}
+.launch-brand,.galaxy-brand{display:inline-flex;align-items:center;gap:10px;color:#f7f2ff;font:800 19px var(--display);letter-spacing:.03em}
+.launch-brand{margin-bottom:42px}
+.launch-brand img,.galaxy-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.launch-brand small,.galaxy-brand small{display:block;margin-top:-4px;color:#b7a9ca;font:600 8px var(--font);letter-spacing:.28em}
+.launch-copy .eyebrow{margin-bottom:14px;font-size:9px;letter-spacing:.25em}
+.launch-copy h1{margin:0;font:500 clamp(43px,8vw,76px)/1.04 var(--display);letter-spacing:-.07em}
+.launch-copy h1 em{color:#c1a1ff;font-style:normal}
+.launch-description{margin:17px 0 28px;color:#a9a3b1;font-size:12px;letter-spacing:.04em}
+.launch-button{display:inline-flex;align-items:center;justify-content:center;gap:29px;min-width:236px;padding:15px 18px;border:1px solid rgba(214,192,255,.7);border-radius:4px;background:linear-gradient(135deg,rgba(176,139,246,.24),rgba(70,46,105,.17));box-shadow:0 0 40px rgba(142,89,224,.13),inset 0 0 20px rgba(255,255,255,.035);color:#fff;font:600 11px var(--font);letter-spacing:.07em;cursor:pointer;backdrop-filter:blur(16px);transition:background .25s,box-shadow .25s,transform .25s}
+.launch-button:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(183,144,255,.35),rgba(83,53,131,.3));box-shadow:0 0 50px rgba(163,104,244,.28),inset 0 0 22px rgba(255,255,255,.06)}
+.launch-button b,.glass-site-button b{font-size:15px;color:#d4b9ff;font-weight:500}
+.launch-note{margin:18px 0 0;color:#6f6978;font-size:7px;letter-spacing:.2em}
+.launch-coordinate{position:absolute;right:24px;bottom:22px;color:#70687b;font:8px var(--font);letter-spacing:.17em}
+.galaxy-view{position:fixed;inset:0;z-index:20;overflow:hidden;background:#05040b;color:#f8f5fd;isolation:isolate;min-height:100svh}
+.galaxy-backdrop{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 52% 50%,#161124 0%,#080710 49%,#030207 100%)}
+#celestial-map{position:absolute!important;inset:0!important;z-index:1;width:100vw!important;height:100svh!important;min-width:0!important;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;touch-action:none}
+#celestial-map canvas{position:absolute!important;left:50%!important;top:51%!important;translate:-50% -50%;transform-origin:center;max-width:min(100vw,88svh)!important;max-height:88svh!important;width:auto!important;height:auto!important;touch-action:none}
+.galaxy-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(3,2,8,.16) 66%,rgba(3,2,8,.82) 100%),linear-gradient(180deg,rgba(3,2,8,.69),transparent 22%,transparent 72%,rgba(3,2,8,.75))}
+.galaxy-header{position:absolute;z-index:32;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:calc(19px + env(safe-area-inset-top)) clamp(18px,4vw,52px) 16px;border-bottom:1px solid rgba(238,226,255,.1);background:linear-gradient(180deg,rgba(5,4,11,.85),rgba(5,4,11,.15));pointer-events:none}
+.galaxy-header>*{pointer-events:auto}
+.galaxy-brand{justify-self:start;font-size:16px;gap:9px}
+.galaxy-brand img{width:35px;height:35px}
+.galaxy-brand small{font-size:7px;letter-spacing:.2em}
+.sky-readout{display:flex;flex-direction:column;align-items:center;gap:2px;color:#b6b0c2;font:8px var(--font);letter-spacing:.13em;text-align:center}
+.sky-live{display:flex;align-items:center;gap:6px;color:#d8cbf6;font-weight:700}
+.sky-live i{width:5px;height:5px;border-radius:50%;background:#b897ff;box-shadow:0 0 11px #a37eff;animation:hint-pulse 1.7s infinite}
+#sky-location{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sky-time{color:#827b91;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.sensor-button,.location-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid rgba(196,172,235,.31);border-radius:99px;background:rgba(18,14,27,.64);color:#ebe4f6;font:600 8px var(--font);letter-spacing:.07em;cursor:pointer;backdrop-filter:blur(14px);transition:background .2s,border-color .2s,color .2s}
+.sensor-button{justify-self:end}
+.sensor-button:hover,.location-button:hover{background:rgba(109,75,157,.35);border-color:rgba(212,185,255,.7)}
+.sensor-button[aria-pressed=true]{border-color:#b692ee;background:rgba(110,77,158,.48);color:#fff}
+.sensor-icon{font-size:15px;color:#c5a7f9;line-height:1}
+.sky-status{position:absolute;z-index:30;top:calc(100px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:min(90vw,520px);padding:7px 12px;border:1px solid rgba(228,214,255,.1);border-radius:30px;background:rgba(12,9,20,.53);color:#c9c1d5;font-size:9px;text-align:center;backdrop-filter:blur(12px);pointer-events:none}
+.sky-loader{position:absolute;z-index:28;left:50%;top:50%;display:flex;transform:translate(-50%,-50%);flex-direction:column;align-items:center;gap:8px;width:min(320px,84vw);padding:24px;border:1px solid rgba(208,182,255,.18);border-radius:10px;background:rgba(11,8,18,.83);box-shadow:0 18px 70px #0008;text-align:center;backdrop-filter:blur(20px)}
+.sky-loader strong{font:600 13px var(--display)}
+.sky-loader>span:last-child{color:#aaa2b5;font-size:9px}
+.loader-orbit{width:34px;height:34px;margin-bottom:4px;border:1px solid rgba(198,164,255,.26);border-top-color:#c6a4ff;border-radius:50%;animation:loader-spin 1s linear infinite}
+.galaxy-footer{position:absolute;z-index:34;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:18px clamp(18px,4vw,52px) calc(18px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(4,3,9,.92),rgba(4,3,9,.07));pointer-events:none}
+.galaxy-footer>*{pointer-events:auto}
+.sky-direction{justify-self:start;color:#8f879d;font:7px var(--font);letter-spacing:.16em}
+.location-button{justify-self:center;color:#d5c9e7}
+.location-button span{font-size:15px;color:#c1a1ff}
+.glass-site-button{position:fixed;z-index:36;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:148px;min-height:42px;padding:9px 18px;border:1px solid rgba(234,223,255,.5);border-radius:99px;background:rgba(240,231,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;font:600 10px var(--font);letter-spacing:.07em;backdrop-filter:blur(22px) saturate(150%);cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.glass-site-button:hover{transform:translateX(-50%) translateY(-2px);background:rgba(190,159,237,.26);border-color:rgba(255,255,255,.78)}
+.audio-toggle{z-index:75}
+body.galaxy-mode .audio-toggle{left:18px;bottom:calc(20px + env(safe-area-inset-bottom))}
+body.galaxy-mode .spaceship-tools{bottom:calc(22px + env(safe-area-inset-bottom))}
+.nav-galaxy{padding:9px 12px;border:1px solid rgba(190,154,255,.34);border-radius:4px;color:#e8dbfa!important;white-space:nowrap}
+.nav-galaxy span{padding-left:5px;color:var(--purple)}
+.nav-galaxy:hover{border-color:rgba(200,166,251,.72);background:rgba(147,102,207,.12)}
+body.site-open .galaxy-view{display:none}
+@keyframes launch-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes star-drift{to{background-position:370px 320px}}
+@keyframes loader-spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.nav{gap:15px}.nav-galaxy{padding:8px 9px}.galaxy-header{grid-template-columns:1fr auto;gap:10px}.sky-readout{grid-column:1;grid-row:2;align-items:flex-start;text-align:left;margin-left:44px}.sensor-button{grid-column:2;grid-row:1/3}.galaxy-footer{grid-template-columns:1fr auto}.sky-direction{display:none}.location-button{justify-self:start}.glass-site-button{bottom:calc(18px + env(safe-area-inset-bottom))}.audio-toggle{bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:620px){.launch-copy{padding:20px 12px}.launch-brand{margin-bottom:34px}.launch-copy h1{font-size:clamp(43px,12vw,64px)}.launch-description{max-width:280px;margin:15px auto 25px;font-size:11px;line-height:1.7}.launch-coordinate{right:14px;bottom:calc(15px + env(safe-area-inset-bottom));font-size:7px}.launch-orbit{width:110vw}.launch-orbit-two{width:145vw}.galaxy-header{padding:calc(13px + env(safe-area-inset-top)) 13px 11px;gap:4px}.galaxy-brand{font-size:14px;gap:7px}.galaxy-brand img{width:31px;height:31px}.galaxy-brand small{font-size:6px}.sky-readout{margin-left:38px;font-size:7px;gap:1px}.sensor-button{min-height:33px;padding:7px 9px;gap:5px;font-size:7px}.sensor-icon{font-size:13px}.sky-status{top:calc(100px + env(safe-area-inset-top));max-width:92vw;padding:6px 10px;font-size:8px}.galaxy-footer{grid-template-columns:1fr auto;gap:8px;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}.location-button{min-height:32px;padding:7px 9px;font-size:7px}.glass-site-button{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));min-width:135px;min-height:40px;padding:8px 14px;font-size:9px}.audio-toggle{left:10px!important;bottom:calc(17px + env(safe-area-inset-bottom))!important;padding:8px 9px}.audio-label{font-size:6px}.spaceship-tools{right:9px!important;bottom:calc(17px + env(safe-area-inset-bottom))!important;gap:4px}.spaceship-tools button{padding:7px 8px!important;font-size:6px!important}.spaceship-tools button>span:first-child{font-size:12px!important}#celestial-map canvas{top:51%!important;max-height:82svh!important;max-width:100vw!important}}
+@media(max-height:640px) and (orientation:landscape){.launch-copy{padding:12px}.launch-brand{margin-bottom:12px}.launch-copy h1{font-size:44px}.launch-description{margin:8px auto 14px}.launch-note{margin-top:10px}.galaxy-header{padding-top:10px;padding-bottom:8px}.sky-status{top:74px}.galaxy-footer{padding-bottom:12px}.glass-site-button{bottom:10px}#celestial-map canvas{max-height:82svh!important}}
+@media(prefers-reduced-motion:reduce){.launch-stars,.sky-live i,.loader-orbit{animation:none!important}.launch-copy{animation:none}}
+
+/* O mapa usa os campos internos da biblioteca, mas a interface de exploração é inteiramente própria. */
+#celestial-form{display:none!important}
+
+/* Mantém o seletor de localização acima dos controles inferiores da experiência celeste. */
+.galaxy-footer .location-button{position:fixed;z-index:35;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+@media(max-width:620px){
+  body.galaxy-mode .galaxy-footer .location-button{left:10px;transform:none}
+  body.galaxy-mode .spaceship-tools{right:9px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}
+  body.galaxy-mode .spaceship-drag{width:min(56vw,220px)}
+}

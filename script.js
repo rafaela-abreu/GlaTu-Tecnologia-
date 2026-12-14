@@ -1,36 +1,503 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
-menuButton.addEventListener('click', () => {
+const siteShell = document.querySelector('#site-shell');
+const launchScreen = document.querySelector('#launch-screen');
+const galaxyView = document.querySelector('#galaxy-view');
+const enterGalaxyButton = document.querySelector('#galaxy-enter');
+const openSiteButton = document.querySelector('#galaxy-open-site');
+const openGalaxyLinks = document.querySelectorAll('[data-open-galaxy]');
+const sensorButton = document.querySelector('#sensor-toggle');
+const sensorLabel = document.querySelector('#sensor-label');
+const locationButton = document.querySelector('#location-toggle');
+const skyStatus = document.querySelector('#sky-status');
+const skyLocation = document.querySelector('#sky-location');
+const skyTime = document.querySelector('#sky-time');
+const skyDirection = document.querySelector('#sky-direction');
+const skyLoader = document.querySelector('#sky-loader');
+const skyMapElement = document.querySelector('#celestial-map');
+
+menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  nav.classList.toggle('open', open);
+  nav?.classList.toggle('open', open);
 });
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu');
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Abrir menu');
 }));
 
-// A trilha principal só toca depois de uma ação explícita do visitante.
 const audio = document.querySelector('#site-music');
 const audioButton = document.querySelector('.audio-toggle');
 const audioLabel = document.querySelector('.audio-label');
-audioButton.addEventListener('click', async () => {
+let musicUserDisabled = false;
+try { musicUserDisabled = localStorage.getItem('glatu-site-music') === 'false'; } catch {}
+if (audio) audio.volume = 0.48;
+function setMusicState(playing, blocked = false) {
+  audioButton?.setAttribute('aria-pressed', String(playing));
+  audioButton?.setAttribute('aria-label', playing ? 'Pausar trilha sonora' : 'Ativar trilha sonora');
+  if (audioLabel) audioLabel.textContent = playing ? 'TRILHA ATIVA' : (blocked ? 'TOQUE PARA OUVIR' : 'SOM DESLIGADO');
+}
+async function startMusicFromGesture() {
+  if (!audio || musicUserDisabled) return false;
+  try {
+    await audio.play();
+    setMusicState(true);
+    return true;
+  } catch {
+    setMusicState(false, true);
+    return false;
+  }
+}
+if (audio && !musicUserDisabled) {
+  audio.play().then(() => setMusicState(true)).catch(() => setMusicState(false, true));
+} else {
+  setMusicState(false);
+}
+audioButton?.addEventListener('click', async () => {
   if (audio.paused) {
-    try { await audio.play(); audioButton.setAttribute('aria-pressed','true'); audioButton.setAttribute('aria-label','Pausar música de fundo'); audioLabel.textContent='SOM LIGADO'; }
-    catch { audioLabel.textContent='TOQUE PARA OUVIR'; }
+    musicUserDisabled = false;
+    try {
+      await audio.play();
+      setMusicState(true);
+      try { localStorage.setItem('glatu-site-music', 'true'); } catch {}
+    } catch {
+      setMusicState(false, true);
+    }
   } else {
-    audio.pause(); audioButton.setAttribute('aria-pressed','false'); audioButton.setAttribute('aria-label','Ativar música de fundo'); audioLabel.textContent='SOM DESLIGADO';
+    audio.pause();
+    musicUserDisabled = true;
+    setMusicState(false);
+    try { localStorage.setItem('glatu-site-music', 'false'); } catch {}
   }
 });
 
-// Revelação progressiva de conteúdo sem manter observadores desnecessários.
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-}), {threshold:.12});
+  if (entry.isIntersecting) {
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }
+}), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-document.querySelector('#year').textContent = new Date().getFullYear();
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
-// Nave persistente: arraste por qualquer ponto; ao chegar às bordas, a página rola junto.
+// Experiência celeste: os scripts e catálogos só são baixados depois da entrada explícita.
+const celestialRoot = 'assets/celestial/';
+const celestialScripts = [
+  'lib/d3.min.js',
+  'lib/d3.geo.projection.min.js',
+  'lib/d3.geo.zoom.js',
+  'celestial.min.js'
+];
+let celestialLoadPromise = null;
+let celestialStarted = false;
+let celestialReady = false;
+let galaxyActive = false;
+let sensorPermissionGranted = false;
+let sensorActive = false;
+let locationResolved = false;
+let locationRequestPending = false;
+let latestOrientation = null;
+let lastSensorRender = 0;
+let manualSkyTouched = false;
+let skyCoordinates = { lat: -15.7939, lon: -47.8828, label: 'BRASÍLIA · CÉU APROXIMADO' };
+const localTimeZoneMinutes = () => -new Date().getTimezoneOffset();
+
+function setSkyStatus(message) {
+  if (skyStatus) skyStatus.textContent = message;
+}
+function updateSkyClock() {
+  if (!skyTime) return;
+  skyTime.textContent = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+  }).format(new Date()).replace('.', '').toUpperCase();
+}
+function normalizeDegrees(value) {
+  return ((value % 360) + 360) % 360;
+}
+function signedDegrees(value) {
+  return normalizeDegrees(value + 180) - 180;
+}
+function radiansToDegrees(value) {
+  return value * 180 / Math.PI;
+}
+function localSiderealDegrees(date, longitude) {
+  const julianDay = date.getTime() / 86400000 + 2440587.5;
+  const centuries = (julianDay - 2451545.0) / 36525;
+  const greenwichSidereal = 280.46061837 + 360.98564736629 * (julianDay - 2451545.0)
+    + 0.000387933 * centuries * centuries
+    - centuries * centuries * centuries / 38710000;
+  return normalizeDegrees(greenwichSidereal + longitude);
+}
+function deviceDirectionToSky(event) {
+  if (!celestialReady || !event || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return null;
+  if (event.absolute !== true && !Number.isFinite(event.webkitCompassHeading)) return null;
+  const alphaDegrees = Number.isFinite(event.webkitCompassHeading)
+    ? normalizeDegrees(360 - event.webkitCompassHeading)
+    : event.alpha;
+  if (!Number.isFinite(alphaDegrees)) return null;
+
+  // Câmera traseira (eixo -Z) transformada da orientação Z-X'-Y' da especificação W3C.
+  const alpha = alphaDegrees * Math.PI / 180;
+  const beta = event.beta * Math.PI / 180;
+  const gamma = event.gamma * Math.PI / 180;
+  const ca = Math.cos(alpha), sa = Math.sin(alpha);
+  const cb = Math.cos(beta), sb = Math.sin(beta);
+  const cg = Math.cos(gamma), sg = Math.sin(gamma);
+  const east = -ca * sg - sa * sb * cg;
+  const north = -sa * sg + ca * sb * cg;
+  const up = -cb * cg;
+  const altitude = Math.asin(Math.max(-1, Math.min(1, up)));
+  const azimuth = Math.atan2(east, north);
+
+  const latitude = skyCoordinates.lat * Math.PI / 180;
+  const sinDeclination = Math.sin(altitude) * Math.sin(latitude)
+    + Math.cos(altitude) * Math.cos(latitude) * Math.cos(azimuth);
+  const declination = Math.asin(Math.max(-1, Math.min(1, sinDeclination)));
+  const hourAngle = Math.atan2(
+    -Math.cos(altitude) * Math.sin(azimuth),
+    Math.sin(altitude) * Math.cos(latitude)
+      - Math.cos(altitude) * Math.sin(latitude) * Math.cos(azimuth)
+  );
+  const ra = signedDegrees(localSiderealDegrees(new Date(), skyCoordinates.lon) - radiansToDegrees(hourAngle));
+  const azimuthDegrees = normalizeDegrees(radiansToDegrees(azimuth));
+  const altitudeDegrees = radiansToDegrees(altitude);
+  return { center: [ra, radiansToDegrees(declination), 0], azimuth: azimuthDegrees, altitude: altitudeDegrees };
+}
+function setSensorButtonState(active) {
+  sensorButton?.setAttribute('aria-pressed', String(active));
+  if (sensorLabel) sensorLabel.textContent = active ? 'Sensor 360° ativo' : 'Ativar sensor 360°';
+}
+function applyLatestSensorDirection(force = false) {
+  if (!sensorActive || !latestOrientation || !celestialReady || !window.Celestial) return;
+  const now = performance.now();
+  if (!force && now - lastSensorRender < 140) return;
+  lastSensorRender = now;
+  const direction = deviceDirectionToSky(latestOrientation);
+  if (!direction) return;
+  window.Celestial.rotate({ center: direction.center });
+  if (skyDirection) {
+    const az = Math.round(direction.azimuth).toString().padStart(3, '0');
+    const alt = Math.round(direction.altitude);
+    skyDirection.textContent = `AZIMUTE ${az}°  ·  ALTITUDE ${alt}°`;
+  }
+}
+function handleOrientation(event) {
+  if (!sensorActive || !galaxyActive) return;
+  latestOrientation = {
+    alpha: event.alpha,
+    beta: event.beta,
+    gamma: event.gamma,
+    absolute: event.absolute,
+    webkitCompassHeading: event.webkitCompassHeading
+  };
+  const before = lastSensorRender;
+  applyLatestSensorDirection();
+  if (lastSensorRender !== before) {
+    setSkyStatus('Visão acompanhando a orientação do aparelho. Mova o celular para explorar.');
+  }
+}
+function attachSensorListeners() {
+  if (sensorActive) return;
+  sensorActive = true;
+  window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+  window.addEventListener('deviceorientationabsolute', handleOrientation, { passive: true });
+  setSensorButtonState(true);
+  setSkyStatus('Aguardando bússola e giroscópio. Se necessário, mova o aparelho em um “8”.');
+  window.setTimeout(() => {
+    if (sensorActive && !latestOrientation) {
+      setSkyStatus('Sensor indisponível neste navegador/aparelho. Arraste o mapa para explorar manualmente.');
+    }
+  }, 2600);
+}
+function stopSensorListeners() {
+  if (!sensorActive) return;
+  sensorActive = false;
+  window.removeEventListener('deviceorientation', handleOrientation);
+  window.removeEventListener('deviceorientationabsolute', handleOrientation);
+  setSensorButtonState(false);
+}
+function requestSensorFromGesture() {
+  const Orientation = window.DeviceOrientationEvent;
+  if (!Orientation) {
+    setSkyStatus('Este aparelho não oferece orientação por sensor. Arraste o mapa para explorar em 360°.');
+    return Promise.resolve(false);
+  }
+  let permission;
+  try {
+    // Em iOS/Safari, esta chamada precisa ocorrer diretamente após o toque do visitante.
+    permission = typeof Orientation.requestPermission === 'function'
+      ? Orientation.requestPermission()
+      : Promise.resolve('granted');
+  } catch {
+    permission = Promise.resolve('denied');
+  }
+  return Promise.resolve(permission).then(result => {
+    if (result !== 'granted') {
+      setSkyStatus('Permissão do sensor não concedida. O mapa continua explorável por arraste e toque.');
+      return false;
+    }
+    sensorPermissionGranted = true;
+    attachSensorListeners();
+    return true;
+  }).catch(() => {
+    setSkyStatus('Não foi possível ativar o sensor. Arraste o mapa para continuar explorando.');
+    return false;
+  });
+}
+function toggleSensor() {
+  if (sensorActive) {
+    stopSensorListeners();
+    setSkyStatus('Sensor pausado. Arraste o mapa para girar o céu manualmente.');
+  } else if (sensorPermissionGranted) {
+    attachSensorListeners();
+  } else {
+    requestSensorFromGesture();
+  }
+}
+sensorButton?.addEventListener('click', toggleSensor);
+
+function updateCoordinates(latitude, longitude, label) {
+  skyCoordinates = { lat: latitude, lon: longitude, label };
+  if (skyLocation) skyLocation.textContent = label;
+  if (celestialStarted && window.Celestial) {
+    try {
+      window.Celestial.skyview({
+        date: new Date(),
+        location: [latitude, longitude],
+        timezone: localTimeZoneMinutes()
+      });
+      if (sensorActive && latestOrientation) applyLatestSensorDirection(true);
+      else if (celestialReady && !manualSkyTouched) {
+        window.Celestial.rotate({ center: window.Celestial.zenith() });
+        if (skyDirection) skyDirection.textContent = 'MAPA CELESTE  ·  ARRASTE PARA EXPLORAR';
+      }
+    } catch (error) {
+      console.warn('Não foi possível atualizar a posição do céu.', error);
+    }
+  }
+}
+function requestLocation() {
+  if (!navigator.geolocation) {
+    locationResolved = true;
+    setSkyStatus('Localização não disponível. Mostrando o céu de Brasília; arraste para explorar.');
+    return;
+  }
+  if (locationRequestPending) return;
+  locationRequestPending = true;
+  if (locationButton) locationButton.disabled = true;
+  setSkyStatus('Solicitando permissão de localização. O céu de Brasília aparece enquanto isso.');
+  navigator.geolocation.getCurrentPosition(position => {
+    locationRequestPending = false;
+    locationResolved = true;
+    if (locationButton) locationButton.disabled = false;
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    const label = `SUA POSIÇÃO  ·  ${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+    updateCoordinates(lat, lon, label);
+    setSkyStatus('Localização atualizada. Mova o aparelho ou arraste o mapa para explorar o céu.');
+  }, error => {
+    locationRequestPending = false;
+    locationResolved = true;
+    if (locationButton) locationButton.disabled = false;
+    const denied = error.code === error.PERMISSION_DENIED;
+    setSkyStatus(denied
+      ? 'Localização não autorizada. Usando Brasília como referência; arraste o mapa para explorar.'
+      : 'Não foi possível obter o GPS. Usando Brasília como referência; você pode tentar novamente.');
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+}
+locationButton?.addEventListener('click', () => {
+  locationResolved = false;
+  requestLocation();
+});
+
+function loadCelestialLibrary() {
+  if (window.Celestial) return Promise.resolve();
+  if (celestialLoadPromise) return celestialLoadPromise;
+  celestialLoadPromise = celestialScripts.reduce((chain, file) => chain.then(() => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = new URL(celestialRoot + file, document.baseURI).href;
+    script.async = false;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error(`Falha ao carregar ${file}`));
+    document.head.appendChild(script);
+  })), Promise.resolve());
+  return celestialLoadPromise;
+}
+function initializeCelestialMap() {
+  if (celestialStarted || !window.Celestial) return;
+  celestialStarted = true;
+  skyLoader.hidden = false;
+  const config = {
+    width: 0,
+    projection: 'airy',
+    projectionRatio: null,
+    transform: 'equatorial',
+    center: null,
+    orientationfixed: true,
+    geopos: [skyCoordinates.lat, skyCoordinates.lon],
+    follow: 'zenith',
+    zoomlevel: 1,
+    zoomextend: 8,
+    adaptable: true,
+    interactive: true,
+    form: false,
+    location: true,
+    settimezone: false,
+    controls: false,
+    lang: 'es',
+    container: 'celestial-map',
+    datapath: new URL(celestialRoot + 'data/', document.baseURI).href,
+    stars: {
+      show: true, limit: 6, colors: true,
+      style: { fill: '#ffffff', opacity: .98 },
+      designation: true, designationType: 'desig', designationLimit: 2.0,
+      designationStyle: { fill: '#e2d3ff', font: "10px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' },
+      propername: true, propernameType: 'name', propernameLimit: 1.8,
+      propernameStyle: { fill: '#ffffff', font: "11px 'DM Sans', Arial, sans-serif", align: 'right', baseline: 'bottom' },
+      size: 5, exponent: -.28, data: 'stars.6.json'
+    },
+    dsos: {
+      show: true, limit: 6, colors: true, names: true, namesType: 'es', nameLimit: 4.5,
+      nameStyle: { fill: '#c3a6f4', font: "9px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' },
+      size: 4, exponent: 1.2, data: 'dsos.6.json'
+    },
+    planets: {
+      show: true,
+      which: ['sol', 'mer', 'ven', 'lun', 'mar', 'jup', 'sat'],
+      symbolType: 'symbol', names: true, namesType: 'es',
+      symbolStyle: { fill: '#d7b8ff', font: "bold 16px 'DM Sans', Arial, sans-serif", align: 'center', baseline: 'middle' },
+      nameStyle: { fill: '#e6d8fb', font: "10px 'DM Sans', Arial, sans-serif", align: 'left', baseline: 'top' }
+    },
+    constellations: {
+      names: true, namesType: 'iau',
+      nameStyle: { fill: '#cfb9ed', align: 'center', baseline: 'middle', font: ["12px 'DM Sans', Arial, sans-serif", "10px 'DM Sans', Arial, sans-serif", "9px 'DM Sans', Arial, sans-serif"] },
+      lines: true, lineStyle: { stroke: '#b9a4d9', width: .9, opacity: .57 },
+      bounds: false, boundStyle: { stroke: '#a27bcc', width: .5, opacity: .45, dash: [2, 4] }
+    },
+    mw: { show: true, style: { fill: '#6b4b91', opacity: .22 } },
+    lines: {
+      graticule: { show: false },
+      equatorial: { show: false },
+      ecliptic: { show: true, stroke: '#aa8bd5', width: .8, opacity: .43 },
+      galactic: { show: false },
+      supergalactic: { show: false }
+    },
+    horizon: { show: true, stroke: '#b79adf', width: .8, fill: '#090812', opacity: .16 },
+    daylight: { show: false },
+    background: { fill: '#070610', opacity: 0, stroke: '#070610', width: 0 },
+    disableAnimations: true
+  };
+  try {
+    window.Celestial.addCallback(() => {
+      if (celestialReady) return;
+      celestialReady = true;
+      skyLoader.hidden = true;
+      window.Celestial.apply({ follow: 'center' });
+      if (sensorActive && latestOrientation) {
+        applyLatestSensorDirection(true);
+      } else {
+        window.Celestial.rotate({ center: window.Celestial.zenith() });
+      }
+      updateSkyClock();
+      setSkyStatus('Céu calculado para o momento. Arraste para explorar ou ative o sensor 360°.');
+    });
+    window.Celestial.display(config);
+    window.Celestial.skyview({
+      date: new Date(),
+      location: [skyCoordinates.lat, skyCoordinates.lon],
+      timezone: localTimeZoneMinutes()
+    });
+  } catch (error) {
+    celestialStarted = false;
+    skyLoader.hidden = true;
+    setSkyStatus('O mapa não carregou. Verifique a conexão e toque em “Entrar na Galáxia” novamente.');
+    console.error('Falha ao inicializar o mapa celeste.', error);
+  }
+}
+function showGalaxy() {
+  galaxyActive = true;
+  launchScreen.hidden = true;
+  siteShell.hidden = true;
+  galaxyView.hidden = false;
+  document.body.classList.remove('site-open');
+  document.body.classList.add('galaxy-mode', 'is-locked');
+  const shipWidget = document.querySelector('.spaceship-widget');
+  const shipTools = document.querySelector('.spaceship-tools');
+  if (shipWidget) shipWidget.hidden = false;
+  if (shipTools) shipTools.hidden = false;
+  startMusicFromGesture();
+  requestAnimationFrame(() => placeShip(shipPosition.x, shipPosition.y));
+  updateSkyClock();
+  if (!locationResolved && !locationRequestPending) requestLocation();
+  if (sensorPermissionGranted) attachSensorListeners();
+  else requestSensorFromGesture();
+  skyLoader.hidden = !celestialStarted;
+  loadCelestialLibrary().then(() => {
+    initializeCelestialMap();
+    window.setTimeout(() => {
+      if (celestialReady && window.Celestial) window.Celestial.resize({ width: 0 });
+    }, 180);
+  }).catch(error => {
+    skyLoader.hidden = true;
+    setSkyStatus('Não foi possível carregar o mapa. Você pode abrir o site e tentar novamente.');
+    console.error(error);
+  });
+}
+function openSite() {
+  galaxyActive = false;
+  stopSensorListeners();
+  galaxyView.hidden = true;
+  launchScreen.hidden = true;
+  siteShell.hidden = false;
+  document.body.classList.remove('galaxy-mode', 'is-locked');
+  document.body.classList.add('site-open');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (window.Celestial && celestialReady) window.Celestial.resize({ width: 0 });
+}
+enterGalaxyButton?.addEventListener('click', showGalaxy);
+openSiteButton?.addEventListener('click', openSite);
+openGalaxyLinks.forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  showGalaxy();
+}));
+
+// Arrastar manualmente o mapa suspende o sensor para que o visitante assuma o controle.
+function beginManualSkyControl() {
+  if (!galaxyActive) return;
+  manualSkyTouched = true;
+  if (sensorActive) {
+    stopSensorListeners();
+    setSkyStatus('Exploração manual ativa. Toque em “Ativar sensor 360°” para retomar a bússola.');
+  }
+}
+skyMapElement?.addEventListener('pointerdown', beginManualSkyControl, { passive: true });
+skyMapElement?.addEventListener('mousedown', beginManualSkyControl, { passive: true });
+skyMapElement?.addEventListener('touchstart', beginManualSkyControl, { passive: true });
+
+window.setInterval(() => {
+  updateSkyClock();
+  if (!celestialReady || !window.Celestial) return;
+  try {
+    const now = new Date();
+    window.Celestial.date(now, localTimeZoneMinutes());
+    if (sensorActive && latestOrientation) applyLatestSensorDirection(true);
+    else if (!manualSkyTouched) window.Celestial.rotate({ center: window.Celestial.zenith() });
+  } catch (error) {
+    console.warn('Não foi possível atualizar o horário do céu.', error);
+  }
+}, 60000);
+let skyResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(skyResizeTimer);
+  skyResizeTimer = window.setTimeout(() => {
+    if (window.Celestial && celestialStarted && galaxyActive) window.Celestial.resize({ width: 0 });
+  }, 160);
+});
+
+// Nave espacial persistente: Pointer Events preserva o arraste por mouse, toque e caneta.
 const shipWidget = document.querySelector('.spaceship-widget');
 const ship = document.querySelector('.spaceship-drag');
 const shipHint = document.querySelector('.spaceship-hint');
@@ -42,13 +509,14 @@ let dragState = null;
 let audioContext = null;
 let sfxEnabled = true;
 try { sfxEnabled = localStorage.getItem('glatu-ship-sfx') !== 'false'; } catch {}
-sfxButton.setAttribute('aria-pressed', String(sfxEnabled));
-sfxButton.setAttribute('aria-label', sfxEnabled ? 'Desligar efeitos sonoros da nave' : 'Ligar efeitos sonoros da nave');
-sfxButton.querySelector('.sfx-label').textContent = sfxEnabled ? 'SOM DA NAVE' : 'SOM DESLIGADO';
+sfxButton?.setAttribute('aria-pressed', String(sfxEnabled));
+sfxButton?.setAttribute('aria-label', sfxEnabled ? 'Desligar efeitos sonoros da nave' : 'Ligar efeitos sonoros da nave');
+const sfxLabel = sfxButton?.querySelector('.sfx-label');
+if (sfxLabel) sfxLabel.textContent = sfxEnabled ? 'SOM DA NAVE' : 'SOM DESLIGADO';
 
 function shipBounds() {
-  const r = ship.getBoundingClientRect();
-  return { halfW: r.width / 2, halfH: r.height / 2 };
+  const rect = ship.getBoundingClientRect();
+  return { halfW: rect.width / 2, halfH: rect.height / 2 };
 }
 function clampShipPosition(x, y) {
   const { halfW, halfH } = shipBounds();
@@ -72,19 +540,21 @@ function placeShip(x, y, save = true) {
 function defaultShipPosition() {
   const { halfW, halfH } = shipBounds();
   const anchorY = window.innerWidth <= 620 ? .34 : .52;
-  return { x: window.innerWidth - halfW - 12, y: Math.max(halfH + 30, Math.min(window.innerHeight * anchorY, window.innerHeight - halfH - 90)) };
+  return {
+    x: window.innerWidth - halfW - 12,
+    y: Math.max(halfH + 30, Math.min(window.innerHeight * anchorY, window.innerHeight - halfH - 90))
+  };
 }
 try {
   const saved = JSON.parse(localStorage.getItem('glatu-ship-position') || 'null');
   if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) shipPosition = { x: saved.x * innerWidth, y: saved.y * innerHeight };
   else shipPosition = defaultShipPosition();
 } catch { shipPosition = defaultShipPosition(); }
-requestAnimationFrame(() => placeShip(shipPosition.x, shipPosition.y));
+requestAnimationFrame(() => { if (!shipWidget.hidden) placeShip(shipPosition.x, shipPosition.y); });
 const shipImage = ship.querySelector('img');
-shipImage.addEventListener('load', () => placeShip(shipPosition.x, shipPosition.y), { once: true });
-if (shipImage.complete && shipImage.naturalWidth) placeShip(shipPosition.x, shipPosition.y);
+shipImage.addEventListener('load', () => { if (!shipWidget.hidden) placeShip(shipPosition.x, shipPosition.y); }, { once: true });
+if (shipImage.complete && shipImage.naturalWidth && !shipWidget.hidden) placeShip(shipPosition.x, shipPosition.y);
 
-// Sintetiza um breve impulso futurista pelo Web Audio: nenhum arquivo ou áudio externo é carregado.
 function fireThrusterSound() {
   if (!sfxEnabled) return;
   try {
@@ -97,15 +567,29 @@ function fireThrusterSound() {
     const harmonic = audioContext.createOscillator();
     const filter = audioContext.createBiquadFilter();
     const gain = audioContext.createGain();
-    main.type = 'sawtooth'; main.frequency.setValueAtTime(190, now); main.frequency.exponentialRampToValueAtTime(58, now + .42);
-    harmonic.type = 'triangle'; harmonic.frequency.setValueAtTime(390, now); harmonic.frequency.exponentialRampToValueAtTime(112, now + .38);
-    filter.type = 'lowpass'; filter.frequency.setValueAtTime(1150, now); filter.frequency.exponentialRampToValueAtTime(310, now + .43); filter.Q.value = .8;
-    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.095, now + .035); gain.gain.exponentialRampToValueAtTime(.0001, now + .48);
-    main.connect(filter); harmonic.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
-    main.start(now); harmonic.start(now); main.stop(now + .5); harmonic.stop(now + .5);
-  } catch { /* áudio opcional; nunca deve bloquear o arrasto */ }
+    main.type = 'sawtooth';
+    main.frequency.setValueAtTime(190, now);
+    main.frequency.exponentialRampToValueAtTime(58, now + .42);
+    harmonic.type = 'triangle';
+    harmonic.frequency.setValueAtTime(390, now);
+    harmonic.frequency.exponentialRampToValueAtTime(112, now + .38);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1150, now);
+    filter.frequency.exponentialRampToValueAtTime(310, now + .43);
+    filter.Q.value = .8;
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.exponentialRampToValueAtTime(.095, now + .035);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + .48);
+    main.connect(filter);
+    harmonic.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+    main.start(now);
+    harmonic.start(now);
+    main.stop(now + .5);
+    harmonic.stop(now + .5);
+  } catch { /* Áudio opcional; nunca bloqueia o arraste. */ }
 }
-
 function finishDrag(cancelled = false) {
   if (!dragState) return;
   dragState = null;
@@ -115,11 +599,12 @@ function finishDrag(cancelled = false) {
 ship.addEventListener('pointerdown', event => {
   if (event.button !== undefined && event.button !== 0) return;
   event.preventDefault();
+  event.stopPropagation();
   const rect = ship.getBoundingClientRect();
   dragState = { id: event.pointerId, dx: event.clientX - (rect.left + rect.width / 2), dy: event.clientY - (rect.top + rect.height / 2) };
   ship.classList.add('is-grabbed');
   shipWidget.classList.add('has-been-grabbed');
-  shipStatus.textContent = 'Nave ativada. Use o ponteiro para posicionar em qualquer lugar do site.';
+  shipStatus.textContent = 'Nave ativada. Use o ponteiro para posicionar em qualquer lugar da tela.';
   fireThrusterSound();
   try { ship.setPointerCapture(event.pointerId); } catch {}
 });
@@ -128,8 +613,10 @@ ship.addEventListener('pointermove', event => {
   event.preventDefault();
   placeShip(event.clientX - dragState.dx, event.clientY - dragState.dy);
   const edge = 58;
-  if (event.clientY < edge) window.scrollBy(0, -Math.max(8, Math.round((edge - event.clientY) * .32)));
-  else if (event.clientY > innerHeight - edge) window.scrollBy(0, Math.max(8, Math.round((event.clientY - innerHeight + edge) * .32)));
+  if (document.body.classList.contains('site-open')) {
+    if (event.clientY < edge) window.scrollBy(0, -Math.max(8, Math.round((edge - event.clientY) * .32)));
+    else if (event.clientY > innerHeight - edge) window.scrollBy(0, Math.max(8, Math.round((event.clientY - innerHeight + edge) * .32)));
+  }
 });
 ship.addEventListener('pointerup', () => finishDrag());
 ship.addEventListener('pointercancel', () => finishDrag(true));
@@ -153,19 +640,21 @@ ship.addEventListener('keydown', event => {
   window.setTimeout(() => ship.classList.remove('is-grabbed'), 420);
   shipStatus.textContent = 'Nave reposicionada pelo teclado.';
 });
-recallButton.addEventListener('click', () => {
+recallButton?.addEventListener('click', () => {
   shipWidget.classList.remove('has-been-grabbed');
   const target = defaultShipPosition();
   placeShip(target.x, target.y);
   shipStatus.textContent = 'Nave GlaTu trazida de volta para perto.';
   ship.focus({ preventScroll: true });
 });
-sfxButton.addEventListener('click', () => {
+sfxButton?.addEventListener('click', () => {
   sfxEnabled = !sfxEnabled;
   sfxButton.setAttribute('aria-pressed', String(sfxEnabled));
   sfxButton.setAttribute('aria-label', sfxEnabled ? 'Desligar efeitos sonoros da nave' : 'Ligar efeitos sonoros da nave');
-  sfxButton.querySelector('.sfx-label').textContent = sfxEnabled ? 'SOM DA NAVE' : 'SOM DESLIGADO';
+  if (sfxLabel) sfxLabel.textContent = sfxEnabled ? 'SOM DA NAVE' : 'SOM DESLIGADO';
   try { localStorage.setItem('glatu-ship-sfx', String(sfxEnabled)); } catch {}
   if (sfxEnabled) fireThrusterSound();
 });
-window.addEventListener('resize', () => placeShip(shipPosition.x, shipPosition.y));
+window.addEventListener('resize', () => {
+  if (!shipWidget.hidden && shipPosition.x) placeShip(shipPosition.x, shipPosition.y);
+});

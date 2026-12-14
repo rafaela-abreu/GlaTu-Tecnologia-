@@ -14,14 +14,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/celestial/celestial.css">
 </head>
 <body>
+  <section class="launch-screen" id="launch-screen" aria-labelledby="launch-title">
+    <div class="launch-stars" aria-hidden="true"></div>
+    <div class="launch-orbit launch-orbit-one" aria-hidden="true"></div><div class="launch-orbit launch-orbit-two" aria-hidden="true"></div>
+    <div class="launch-copy">
+      <a class="launch-brand" href="#" aria-label="GlaTu Tecnologia"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>TECNOLOGIA</small></span></a>
+      <p class="eyebrow">UMA EXPERIÊNCIA GlaTu</p>
+      <h1 id="launch-title">O universo<br><em>começa aqui.</em></h1>
+      <p class="launch-description">Olhe para o céu. Encontre o seu lugar entre as estrelas.</p>
+      <button class="launch-button" id="galaxy-enter" type="button"><span>Entrar na Galáxia</span><b aria-hidden="true">↗</b></button>
+      <p class="launch-note">UM MAPA CELESTE INTERATIVO, EM TEMPO REAL</p>
+    </div>
+    <span class="launch-coordinate" aria-hidden="true">15°47′ S &nbsp; 47°52′ W</span>
+  </section>
+
+  <section class="galaxy-view" id="galaxy-view" aria-label="Exploração do céu em tempo real" hidden>
+    <div class="galaxy-backdrop" aria-hidden="true"></div>
+    <div id="celestial-map" role="img" aria-label="Mapa celeste interativo com estrelas, constelações e planetas"></div>
+    <div class="galaxy-vignette" aria-hidden="true"></div>
+    <header class="galaxy-header">
+      <a class="galaxy-brand" href="#" aria-label="GlaTu Tecnologia"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>EXPLORAÇÃO CELESTE</small></span></a>
+      <div class="sky-readout" aria-live="polite"><span class="sky-live"><i></i> CÉU EM TEMPO REAL</span><span id="sky-location">BRASÍLIA · LOCALIZAÇÃO APROXIMADA</span><span id="sky-time"></span></div>
+      <button class="sensor-button" id="sensor-toggle" type="button" aria-pressed="false"><span class="sensor-icon" aria-hidden="true">◎</span><span id="sensor-label">Ativar sensor 360°</span></button>
+    </header>
+    <div class="sky-status" id="sky-status" role="status" aria-live="polite">Arraste o mapa para explorar o céu.</div>
+    <div class="sky-loader" id="sky-loader" role="status" hidden><span class="loader-orbit" aria-hidden="true"></span><strong>Preparando o seu céu</strong><span>Carregando estrelas, constelações e planetas…</span></div>
+    <footer class="galaxy-footer">
+      <div class="sky-direction" id="sky-direction">MAPA CELESTE &nbsp;·&nbsp; 360°</div>
+      <button class="location-button" id="location-toggle" type="button"><span aria-hidden="true">⌖</span> Usar minha localização</button>
+      <button class="glass-site-button" id="galaxy-open-site" type="button"><span>Abrir site</span><b aria-hidden="true">↗</b></button>
+    </footer>
+  </section>
+
+  <div id="site-shell" hidden>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header" id="topo">
     <a class="brand" href="#topo" aria-label="GlaTu Tecnologia, início"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>TECNOLOGIA</small></span></a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a><a href="#servicos">Soluções</a><a href="#projetos">Projetos</a><a href="#contato" class="nav-cta">Vamos conversar <span>↗</span></a>
+      <a href="#sobre">Sobre</a><a href="#servicos">Soluções</a><a href="#projetos">Projetos</a><a href="#galaxy" class="nav-galaxy" data-open-galaxy>Entrar na Galáxia <span>↗</span></a><a href="#contato" class="nav-cta">Vamos conversar <span>↗</span></a>
     </nav>
   </header>
   <main>
@@ -90,7 +124,8 @@
     <section class="brand-signature" aria-label="Logomarca GlaTu Tecnologia"><img src="assets/glatu-logo.webp" alt="GlaTu Tecnologia" loading="lazy"></section>
   </main>
   <footer class="footer" id="contato"><div class="footer-top"><a class="brand footer-brand" href="#topo"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>TECNOLOGIA</small></span></a><p>Engenharia, criatividade<br>e propósito digital.</p><a class="footer-whatsapp" href="https://wa.me/5561994431648?text=Ol%C3%A1%2C%20Rafaela!%20Conheci%20a%20GlaTu%20Tecnologia%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.%20Podemos%20falar%3F" target="_blank" rel="noopener noreferrer">Entrar em contato pelo WhatsApp <span>↗</span></a></div><div class="footer-bottom"><span>© <span id="year">2026</span> GlaTu Tecnologia · Rafaela Abreu</span><span>BRASÍLIA, DF · FEITO COM INTENÇÃO <b>✳</b></span><a href="#topo">VOLTAR AO TOPO ↑</a></div></footer>
-  <aside class="spaceship-widget" aria-label="Nave interativa GlaTu">
+  </div>
+  <aside class="spaceship-widget" aria-label="Nave interativa GlaTu" hidden>
     <button class="spaceship-drag" type="button" aria-label="Nave GlaTu. Segure e arraste para movê-la pelo site. Use as setas do teclado para posicionar.">
       <span class="spaceship-flame spaceship-flame-one" aria-hidden="true"></span><span class="spaceship-flame spaceship-flame-two" aria-hidden="true"></span><span class="spaceship-flame spaceship-flame-three" aria-hidden="true"></span>
       <img src="assets/glatu-spaceship.webp" alt="" draggable="false">
@@ -99,11 +134,11 @@
     <span class="spaceship-hint" id="spaceship-help" aria-hidden="true"><i></i> SEGURE E ARRASTE A NAVE</span>
     <span class="sr-only" id="spaceship-status" role="status" aria-live="polite"></span>
   </aside>
-  <div class="spaceship-tools" aria-label="Controles da nave">
+  <div class="spaceship-tools" aria-label="Controles da nave" hidden>
     <button id="spaceship-recall" type="button" aria-label="Trazer nave GlaTu de volta para o canto da tela">↗ <span>TRAZER NAVE</span></button>
     <button id="spaceship-sfx-toggle" type="button" aria-label="Desligar efeitos sonoros da nave" aria-pressed="true"><span aria-hidden="true">♫</span><span class="sfx-label">SOM DA NAVE</span></button>
   </div>
-  <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">SOM DESLIGADO</span></button>
+  <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">TOQUE PARA OUVIR</span></button>
   <audio id="site-music" src="assets/architect-of-logic.mp3" loop preload="none"></audio>
   <script src="script.js" defer></script>
 </body>
