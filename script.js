@@ -34,6 +34,13 @@ const audioLabel = document.querySelector('.audio-label');
 let musicUserDisabled = false;
 try { musicUserDisabled = localStorage.getItem('glatu-site-music') === 'false'; } catch {}
 if (audio) audio.volume = 0.48;
+document.querySelectorAll('video').forEach(video => {
+  video.controls = true;
+  video.autoplay = false;
+  video.loop = false;
+  video.removeAttribute('autoplay');
+  video.removeAttribute('loop');
+});
 function setMusicState(playing, blocked = false) {
   audioButton?.setAttribute('aria-pressed', String(playing));
   audioButton?.setAttribute('aria-label', playing ? 'Pausar trilha sonora' : 'Ativar trilha sonora');
@@ -516,7 +523,17 @@ if (sfxLabel) sfxLabel.textContent = sfxEnabled ? 'SOM DA NAVE' : 'SOM DESLIGADO
 
 function shipBounds() {
   const rect = ship.getBoundingClientRect();
-  return { halfW: rect.width / 2, halfH: rect.height / 2 };
+  const viewportWidth = window.innerWidth;
+  const fallbackWidth = viewportWidth <= 620
+    ? Math.min(viewportWidth * .62, 230)
+    : viewportWidth <= 900
+      ? Math.max(200, Math.min(viewportWidth * .30, 320))
+      : Math.max(220, Math.min(viewportWidth * .30, 420));
+  const image = ship.querySelector('img');
+  const fallbackHeight = image?.naturalWidth
+    ? fallbackWidth * image.naturalHeight / image.naturalWidth
+    : fallbackWidth * .52;
+  return { halfW: (rect.width || fallbackWidth) / 2, halfH: (rect.height || fallbackHeight) / 2 };
 }
 function clampShipPosition(x, y) {
   const { halfW, halfH } = shipBounds();
@@ -533,20 +550,20 @@ function placeShip(x, y, save = true) {
   shipHint.style.top = `${shipPosition.y + shipBounds().halfH + 8}px`;
   shipHint.style.transform = 'translateX(-50%)';
   if (save) {
-    try { localStorage.setItem('glatu-ship-position', JSON.stringify({ x: shipPosition.x / innerWidth, y: shipPosition.y / innerHeight })); } catch {}
+    try { localStorage.setItem('glatu-ship-position-v2', JSON.stringify({ x: shipPosition.x / innerWidth, y: shipPosition.y / innerHeight })); } catch {}
   }
   shipWidget.classList.add('positioned');
 }
 function defaultShipPosition() {
   const { halfW, halfH } = shipBounds();
-  const anchorY = window.innerWidth <= 620 ? .34 : .52;
+  const topClearance = window.innerWidth <= 620 ? 82 : 96;
   return {
     x: window.innerWidth - halfW - 12,
-    y: Math.max(halfH + 30, Math.min(window.innerHeight * anchorY, window.innerHeight - halfH - 90))
+    y: Math.max(halfH + 12, Math.min(halfH + topClearance, window.innerHeight - halfH - 20))
   };
 }
 try {
-  const saved = JSON.parse(localStorage.getItem('glatu-ship-position') || 'null');
+  const saved = JSON.parse(localStorage.getItem('glatu-ship-position-v2') || 'null');
   if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) shipPosition = { x: saved.x * innerWidth, y: saved.y * innerHeight };
   else shipPosition = defaultShipPosition();
 } catch { shipPosition = defaultShipPosition(); }

@@ -91,3 +91,58 @@ body.site-open .galaxy-view{display:none}
   body.galaxy-mode .spaceship-tools{right:9px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}
   body.galaxy-mode .spaceship-drag{width:min(56vw,220px)}
 }
+
+/* Apresentação em vídeo: reprodução manual, imagem integral e texto abaixo do quadro. */
+.hero{height:auto;min-height:0;max-height:none;display:block;overflow:hidden;background:#09080d;padding-top:78px}
+.hero-image,.hero-shade{display:none!important}
+.hero-video-stage{width:100%;height:min(82svh,780px);min-height:420px;display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#17121f 0%,#09080d 70%)}
+.hero-video{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;background:#07060a}
+.hero-content{width:min(920px,88%);margin:0 auto;padding:54px 0 24px;animation:none}
+.hero-content .eyebrow{margin-bottom:15px}
+.hero h1{max-width:880px}
+.hero-sub{max-width:620px}
+.hero-caption{position:static;z-index:auto;display:flex;gap:20px;justify-content:space-between;margin:16px auto 0;padding:0 6vw 24px;color:#b6afc0;font-size:8px}
+.hero-scroll{display:none}
+.creator-film{display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:40px;padding-top:18px;margin-bottom:58px}
+.creator-heading p:last-child{max-width:360px;font-size:12px;line-height:1.85;color:var(--muted)}
+.creator-frame .contain-video{height:clamp(340px,42vw,500px);object-fit:contain}
+.video-frame{border-radius:8px}
+.project-photo{background:#08070c}
+.project-cover{display:block;width:100%;height:100%;padding:14px;object-fit:contain;transition:transform .35s ease}
+.project-card:hover .project-cover{transform:scale(1.035)}
+.project-info h3{max-width:100%}
+.project-card:nth-child(3) .project-info h3{font-size:clamp(14px,1.25vw,17px)}
+.spaceship-drag{width:clamp(220px,30vw,420px)}
+.spaceship-hint{z-index:25;min-height:30px;padding:6px 11px;border:1px solid rgba(219,194,255,.42);border-radius:999px;background:rgba(8,6,13,.9);box-shadow:0 5px 18px #0009,0 0 18px #9c65df26;color:#f5ecff;opacity:1!important;font-size:10px;font-weight:800;letter-spacing:.12em;text-shadow:0 1px 5px #000}
+.spaceship-hint{translate:0 0!important}
+html{overflow-x:clip}
+.ambient-two{right:0;max-width:100vw}
+.spaceship-drag{overflow:clip}
+.spaceship-hint i{width:7px;height:7px;background:#d3b5ff;box-shadow:0 0 12px #c18bff}
+.spaceship-widget.has-been-grabbed .spaceship-hint{opacity:1!important}
+@media(max-width:900px){
+ .hero-content{width:min(700px,88%);margin:0 auto}
+ .hero-video-stage{height:min(78svh,720px)}
+ .creator-film{grid-template-columns:1fr;gap:16px;margin-bottom:54px}
+ .creator-heading p:last-child{max-width:560px}
+ .creator-frame .contain-video{height:min(112vw,540px)}
+ .spaceship-drag{width:clamp(200px,30vw,320px)}
+}
+@media(max-width:620px){
+ .hero{padding-top:64px}
+ .hero-video-stage{height:min(82svh,760px);min-height:380px}
+ .hero-content{width:calc(100% - 40px);padding:36px 0 16px}
+ .hero-content .eyebrow{font-size:8px}
+ .hero h1{font-size:clamp(37px,9.2vw,52px)}
+ .hero-sub{font-size:12px}
+ .hero-caption{margin-top:12px;padding:0 20px 19px;font-size:6px;letter-spacing:.12em}
+ .creator-film{padding-top:10px;margin-bottom:48px}
+ .creator-heading p:last-child{font-size:11px}
+ .creator-frame .contain-video{height:min(118vw,490px)}
+ .project-art{height:250px}
+ .project-cover{padding:10px}
+ .project-info h3{font-size:16px}
+ .project-card:nth-child(3) .project-info h3{font-size:14px;line-height:1.35}
+ .spaceship-drag{width:min(62vw,230px)}
+ .spaceship-hint{min-height:29px;padding:5px 9px;font-size:9px;letter-spacing:.1em}
+}
