@@ -90,6 +90,19 @@
     <section class="brand-signature" aria-label="Logomarca GlaTu Tecnologia"><img src="assets/glatu-logo.webp" alt="GlaTu Tecnologia" loading="lazy"></section>
   </main>
   <footer class="footer" id="contato"><div class="footer-top"><a class="brand footer-brand" href="#topo"><img src="assets/glatu-simbolo.webp" alt=""><span>GlaTu<small>TECNOLOGIA</small></span></a><p>Engenharia, criatividade<br>e propósito digital.</p><a class="footer-whatsapp" href="https://wa.me/5561994431648?text=Ol%C3%A1%2C%20Rafaela!%20Conheci%20a%20GlaTu%20Tecnologia%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.%20Podemos%20falar%3F" target="_blank" rel="noopener noreferrer">Entrar em contato pelo WhatsApp <span>↗</span></a></div><div class="footer-bottom"><span>© <span id="year">2026</span> GlaTu Tecnologia · Rafaela Abreu</span><span>BRASÍLIA, DF · FEITO COM INTENÇÃO <b>✳</b></span><a href="#topo">VOLTAR AO TOPO ↑</a></div></footer>
+  <aside class="spaceship-widget" aria-label="Nave interativa GlaTu">
+    <button class="spaceship-drag" type="button" aria-label="Nave GlaTu. Segure e arraste para movê-la pelo site. Use as setas do teclado para posicionar.">
+      <span class="spaceship-flame spaceship-flame-one" aria-hidden="true"></span><span class="spaceship-flame spaceship-flame-two" aria-hidden="true"></span><span class="spaceship-flame spaceship-flame-three" aria-hidden="true"></span>
+      <img src="assets/glatu-spaceship.webp" alt="" draggable="false">
+      <span class="spaceship-glow" aria-hidden="true"></span>
+    </button>
+    <span class="spaceship-hint" id="spaceship-help" aria-hidden="true"><i></i> SEGURE E ARRASTE A NAVE</span>
+    <span class="sr-only" id="spaceship-status" role="status" aria-live="polite"></span>
+  </aside>
+  <div class="spaceship-tools" aria-label="Controles da nave">
+    <button id="spaceship-recall" type="button" aria-label="Trazer nave GlaTu de volta para o canto da tela">↗ <span>TRAZER NAVE</span></button>
+    <button id="spaceship-sfx-toggle" type="button" aria-label="Desligar efeitos sonoros da nave" aria-pressed="true"><span aria-hidden="true">♫</span><span class="sfx-label">SOM DA NAVE</span></button>
+  </div>
   <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">SOM DESLIGADO</span></button>
   <audio id="site-music" src="assets/architect-of-logic.mp3" loop preload="none"></audio>
   <script src="script.js" defer></script>
