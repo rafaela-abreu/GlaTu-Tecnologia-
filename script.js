@@ -86,11 +86,13 @@ const launchBackgroundVideo = document.querySelector('.launch-video');
 launchBackgroundVideo?.play().catch(() => {});
 const creatorLoopVideo = document.querySelector('.creator-loop');
 if (creatorLoopVideo) {
+  creatorLoopVideo.removeAttribute('controls');
   creatorLoopVideo.controls = false;
   creatorLoopVideo.autoplay = true;
   creatorLoopVideo.loop = true;
   creatorLoopVideo.muted = true;
   creatorLoopVideo.playsInline = true;
+  creatorLoopVideo.tabIndex = -1;
   creatorLoopVideo.play().catch(() => {});
 }
 
@@ -540,6 +542,7 @@ function openSite() {
   document.body.classList.remove('galaxy-mode', 'is-locked');
   document.body.classList.add('site-open');
   window.scrollTo({ top: 0, behavior: 'instant' });
+  updateShipOverlayForHero();
   if (window.Celestial && celestialReady) window.Celestial.resize({ width: 0 });
 }
 enterGalaxyButton?.addEventListener('click', showGalaxy);
@@ -591,6 +594,15 @@ const shipHint = document.querySelector('.spaceship-hint');
 const shipStatus = document.querySelector('#spaceship-status');
 const recallButton = document.querySelector('#spaceship-recall');
 const sfxButton = document.querySelector('#spaceship-sfx-toggle');
+function updateShipOverlayForHero() {
+  const heroBounds = document.querySelector('.hero')?.getBoundingClientRect();
+  const overlapsHero = document.body.classList.contains('site-open')
+    && heroBounds && heroBounds.bottom > 0 && heroBounds.top < window.innerHeight;
+  shipWidget?.classList.toggle('hero-overlap', Boolean(overlapsHero));
+  document.querySelector('.spaceship-tools')?.classList.toggle('hero-overlap', Boolean(overlapsHero));
+}
+window.addEventListener('scroll', updateShipOverlayForHero, { passive: true });
+window.addEventListener('resize', updateShipOverlayForHero);
 let shipPosition = { x: window.innerWidth * .75, y: window.innerHeight * .30 };
 let dragState = null;
 let audioContext = null;

@@ -9,11 +9,11 @@
   <meta property="og:description" content="Tecnologia com visão, estratégia e identidade. Conheça os projetos de Rafaela Abreu.">
   <meta property="og:image" content="assets/rafaela-destaque.webp">
   <title>GlaTu Tecnologia — Rafaela Abreu</title>
-  <link rel="icon" href="assets/glatu-simbolo.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-g.svg?v=20261214-0110">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261214-0110">
   <link rel="stylesheet" href="assets/celestial/celestial.css">
 </head>
 <body>
@@ -77,8 +77,10 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Rafaela Abreu, ruiva, em um cenário celestial"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-image">
+        <div class="hero-image-backdrop" aria-hidden="true"></div>
+        <img class="hero-photo" src="assets/rafaela-destaque.webp" alt="Rafaela Abreu ruiva em um cenário celestial">
+      </div>
       <div class="hero-content reveal">
         <p class="eyebrow"><i></i> TECNOLOGIA COM IDENTIDADE</p>
         <h1 id="hero-title">Ideias extraordinárias.<br><em>Arquitetura que transforma.</em></h1>
@@ -112,7 +114,7 @@
     </section>
     <section class="creator-film section-wrap reveal" aria-label="Rafaela Abreu em seu ambiente criativo">
       <div class="creator-heading"><p class="eyebrow">BASTIDORES DA CRIAÇÃO</p><p>Curiosidade, repertório e vontade de fazer diferente: é daí que cada projeto começa.</p></div>
-      <div class="video-frame creator-frame"><video class="contain-video creator-loop" autoplay muted loop playsinline preload="auto" title="Rafaela Abreu em seu ambiente criativo"><source src="assets/rafaela-criativa.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video></div>
+      <div class="video-frame creator-frame"><video class="contain-video creator-loop" autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback title="Rafaela Abreu em seu ambiente criativo"><source src="assets/rafaela-criativa.mp4" type="video/mp4">Seu navegador não suporta vídeo HTML5.</video></div>
     </section>
     <section class="projects section-wrap" id="projetos">
       <div class="project-grid">
@@ -180,7 +182,7 @@
   </div>
   <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">TOQUE PARA OUVIR</span></button>
   <audio id="site-music" src="assets/architect-of-logic.mp3" loop preload="none"></audio>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261214-0110" defer></script>
   <script src="assets/celestial/sky-enhancements.js" defer></script>
 </body>
 </html>

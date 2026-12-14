@@ -106,6 +106,8 @@ body.site-open .galaxy-view{display:none}
 .creator-film{display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:40px;padding-top:18px;margin-bottom:58px}
 .creator-heading p:last-child{max-width:360px;font-size:12px;line-height:1.85;color:var(--muted)}
 .creator-frame .contain-video{height:clamp(340px,42vw,500px);object-fit:contain}
+.creator-loop{pointer-events:none!important;user-select:none;-webkit-user-select:none}
+.creator-loop::-webkit-media-controls,.creator-loop::-webkit-media-controls-enclosure,.creator-loop::-webkit-media-controls-panel,.creator-loop::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .video-frame{border-radius:8px}
 .project-photo{background:#08070c}
 .project-cover{display:block;width:100%;height:100%;padding:14px;object-fit:contain;transition:transform .35s ease}
@@ -122,7 +124,6 @@ html{overflow-x:clip}
 .spaceship-widget.has-been-grabbed .spaceship-hint{opacity:1!important}
 @media(max-width:900px){
  .hero-content{width:min(700px,88%);margin:0 auto}
- .hero-video-stage{height:min(78svh,720px)}
  .creator-film{grid-template-columns:1fr;gap:16px;margin-bottom:54px}
  .creator-heading p:last-child{max-width:560px}
  .creator-frame .contain-video{height:min(112vw,540px)}
@@ -185,3 +186,17 @@ html{overflow-x:clip}
 @media(max-width:620px){.constellation-mosaic{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));opacity:.2}.launch-video{object-position:center center}.launch-art-credit{max-width:300px;font-size:7px}.zoom-controls{top:calc(142px + env(safe-area-inset-top));left:9px;flex-direction:column;gap:3px;padding:4px}.zoom-controls button{width:27px;height:27px;font-size:18px}.zoom-controls output{min-width:29px;font-size:7px}.sky-art-credit{right:9px;bottom:calc(7px + env(safe-area-inset-bottom));max-width:45vw;font-size:6px}}
 @media(max-height:640px) and (orientation:landscape){.zoom-controls{top:calc(94px + env(safe-area-inset-top))}.launch-art-credit{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.launch-video{animation:none}}
+
+
+/* Banner com a fotografia limpa; todo o texto fica abaixo da imagem. */
+.site-header{position:relative;inset:auto;background:rgba(9,8,13,.96)}
+.hero{height:auto;min-height:0;max-height:none;position:relative;display:block;overflow:visible;padding:0;background:#09080d}
+.hero-image{position:relative;inset:auto;width:100%;height:min(80svh,850px);min-height:460px;display:grid;place-items:center;overflow:hidden;background:#09080d;opacity:1;transform:none;animation:none}
+.hero-image-backdrop{position:absolute;inset:-5%;background:url('assets/rafaela-destaque.webp') center 38%/cover no-repeat;filter:blur(18px) brightness(.38);transform:scale(1.06)}
+.hero-photo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-select:none}
+.hero-shade{display:none!important}
+.hero-content{position:relative;z-index:1;width:min(920px,88%);margin:0 auto;padding:48px 0 24px;animation:none}
+.hero-caption{position:static;z-index:auto;display:flex;gap:20px;justify-content:space-between;margin:12px auto 28px;padding:0 6vw;color:#b6afc0;font-size:8px}
+@media(max-width:900px){.hero-image{height:min(78svh,720px);min-height:420px}.hero-content{width:min(700px,88%);margin-inline:auto}}
+@media(max-width:620px){.hero-image{height:min(78svh,680px);min-height:350px}.hero-content{width:calc(100% - 40px);margin:0 auto;padding:32px 0 16px}.hero-caption{margin:12px auto 22px;padding:0 20px;font-size:7px;letter-spacing:.12em}}
+.site-open .spaceship-widget.hero-overlap,.site-open .spaceship-tools.hero-overlap{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
