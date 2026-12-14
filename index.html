@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214-0110">
+  <link rel="stylesheet" href="styles.css?v=20261214-0122">
   <link rel="stylesheet" href="assets/celestial/celestial.css">
 </head>
 <body>
@@ -79,7 +79,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image">
         <div class="hero-image-backdrop" aria-hidden="true"></div>
-        <img class="hero-photo" src="assets/rafaela-destaque.webp" alt="Rafaela Abreu ruiva em um cenário celestial">
+        <video class="hero-photo hero-video" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback poster="assets/rafaela-destaque.webp" role="img" aria-label="Rafaela Abreu em uma tempestade verde, com cabelos e vestido ao vento e pedras flutuando">
+          <source src="assets/rafaela-tempestade-verde.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero-content reveal">
         <p class="eyebrow"><i></i> TECNOLOGIA COM IDENTIDADE</p>
@@ -182,7 +184,7 @@
   </div>
   <button class="audio-toggle" aria-label="Ativar música de fundo" aria-pressed="false"><span class="audio-bars"><i></i><i></i><i></i><i></i></span><span class="audio-label">TOQUE PARA OUVIR</span></button>
   <audio id="site-music" src="assets/architect-of-logic.mp3" loop preload="none"></audio>
-  <script src="script.js?v=20261214-0110" defer></script>
+  <script src="script.js?v=20261214-0122" defer></script>
   <script src="assets/celestial/sky-enhancements.js" defer></script>
 </body>
 </html>

@@ -84,6 +84,15 @@ zoomOutButton?.addEventListener('click', () => changeSkyZoom(1 / 1.25));
 zoomResetButton?.addEventListener('click', () => changeSkyZoom('reset'));
 const launchBackgroundVideo = document.querySelector('.launch-video');
 launchBackgroundVideo?.play().catch(() => {});
+const heroLoopVideo = document.querySelector('.hero-video');
+if (heroLoopVideo) {
+  heroLoopVideo.removeAttribute('controls');
+  heroLoopVideo.controls = false;
+  heroLoopVideo.loop = true;
+  heroLoopVideo.muted = true;
+  heroLoopVideo.playsInline = true;
+  heroLoopVideo.tabIndex = -1;
+}
 const creatorLoopVideo = document.querySelector('.creator-loop');
 if (creatorLoopVideo) {
   creatorLoopVideo.removeAttribute('controls');
@@ -504,6 +513,7 @@ function initializeCelestialMap() {
 }
 function showGalaxy() {
   galaxyActive = true;
+  heroLoopVideo?.pause();
   window.dispatchEvent(new Event('glatu:galaxy-enter'));
   launchScreen.hidden = true;
   siteShell.hidden = true;
@@ -542,6 +552,7 @@ function openSite() {
   document.body.classList.remove('galaxy-mode', 'is-locked');
   document.body.classList.add('site-open');
   window.scrollTo({ top: 0, behavior: 'instant' });
+  heroLoopVideo?.play().catch(() => {});
   updateShipOverlayForHero();
   if (window.Celestial && celestialReady) window.Celestial.resize({ width: 0 });
 }
